@@ -1,0 +1,6 @@
+{
+  "name": "RisingJet Automation Solutions",
+  "description": "Made-in-India industrial MRP & batch bag printing machines (DOD, CIJ, TIJ, TTO & Laser), AI camera-based bag counting, print verification, and integrated production-line automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

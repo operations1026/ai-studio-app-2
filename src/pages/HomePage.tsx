@@ -1,0 +1,715 @@
+import { ArrowRight, Check, Play } from 'lucide-react';
+import { useState } from 'react';
+import { SafeImage, VideoCard } from '../components/SafeMedia';
+import {
+  AI_MONITORED_ITEMS,
+  ASSETS,
+  CONTROLLER_INTEGRATIONS,
+  CONTROLLER_VIEWS,
+  HARDWARE_SHOWCASE,
+  PRINT_SAMPLES,
+  VIDEO_GALLERY,
+  WHAT_WE_DO,
+  WHY_RISINGJET,
+  type MediaAsset,
+  type PageRoute,
+} from '../data/siteData';
+
+interface HomePageProps {
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onSelectVideo: (asset: MediaAsset) => void;
+}
+
+const AI_DEMOS = [
+  {
+    id: 'ai-mrp-interlock',
+    label: 'Print Verification & Interlock',
+    caption: 'Camera 662BC1 P2 · Tracks total bags, printed bags, and unprinted bags to trip the belt or raise an alarm.',
+    src: ASSETS.videoAiMrpInterlock,
+  },
+  {
+    id: 'ai-counter-attached',
+    label: 'Attached Bag Counting',
+    caption: 'Camera 01 · Separates and counts touching or overlapping bags moving rapidly onto truck loading conveyors.',
+    src: ASSETS.videoAiCounterAttached,
+  },
+];
+
+const PROTECTION_FLOW = [
+  { step: '01', label: 'Detect Bag / Product' },
+  { step: '02', label: 'Trigger Printing' },
+  { step: '03', label: 'Verify Printing' },
+  { step: '04', label: 'Detect Non-Printing' },
+  { step: '05', label: 'Generate Alarm' },
+  { step: '06', label: 'Trip / Stop Belt' },
+];
+
+const AI_FLOW = ['Detect', 'Count', 'Identify', 'Verify', 'Alert'];
+
+const ENGINEERING_PROCESS = [
+  'Understand',
+  'Design',
+  'Integrate',
+  'Install',
+  'Commission',
+  'Support',
+];
+
+export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
+  const [activeControllerIdx, setActiveControllerIdx] = useState(0);
+  const [activeAiDemoIdx, setActiveAiDemoIdx] = useState(0);
+  const [videoFilter, setVideoFilter] = useState<'all' | 'printing' | 'ai-vision' | 'adhesion'>('all');
+
+  const activeController = CONTROLLER_VIEWS[activeControllerIdx];
+  const activeAiDemo = AI_DEMOS[activeAiDemoIdx];
+
+  const filteredVideos =
+    videoFilter === 'all'
+      ? VIDEO_GALLERY
+      : VIDEO_GALLERY.filter((video) => video.category === videoFilter);
+
+  const heroVideoAsset = VIDEO_GALLERY.find((v) => v.id === 'print-trial-nuvoco') || VIDEO_GALLERY[0];
+
+  return (
+    <div className="bg-rj-hero-vivid text-[#0F172A]">
+      {/* 1. HERO SECTION */}
+      <section className="bg-rj-hero-vivid border-b border-blue-200/60">
+        <div className="mx-auto max-w-[1280px] px-5 pb-14 pt-12 sm:px-8 lg:pb-16 lg:pt-16">
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy Column */}
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">
+                Made in India · RisingJet Automation Solutions
+              </p>
+
+              <h1 className="mt-4 text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-[#072247]">
+                Industrial Bag Printing Machines &amp; AI Bag Counting Systems
+              </h1>
+
+              <p className="mt-4 text-lg font-medium text-[#334155]">
+                Intelligent Coding. Smart Counting. Automated Compliance.
+              </p>
+
+              <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-[#475569]">
+                We develop and manufacture intelligent MRP and batch printing systems (DOD, CIJ, TIJ, TTO &amp; Laser), AI vision-based bag counting, centralized MRP management, and print verification controllers built for cement, fertilizer, chemical, and HDPE/PP woven packaging lines.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact', 'consultation-form')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#072247] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#10325E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
+                >
+                  <span>Request Technical Consultation</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('field-proof');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 px-2 py-3 text-sm font-semibold text-[#072247] underline-offset-4 transition-colors hover:text-[#D81B22] hover:underline"
+                >
+                  <span>Watch Live Plant Trials</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Dominant Video Carrier */}
+            <div className="flex flex-col lg:col-span-6">
+              <div className="relative flex min-h-[280px] flex-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#04152D]">
+                <video
+                  src={ASSETS.videoPrintTrial}
+                  poster={ASSETS.printTrialImage}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#04152D]/85 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                  <div>
+                    <p className="text-xs font-medium text-slate-300">Live Conveyor Trial · Cement Bagging Line</p>
+                    <p className="mt-1 text-base font-semibold text-white">
+                      Print. Verify. Count. Protect.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectVideo(heroVideoAsset)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-[#072247] transition-colors hover:bg-slate-100"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-[#072247]" aria-hidden="true" />
+                    <span>Expand Video</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Full-width value strip below hero */}
+          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E8F0] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="font-mono text-xs font-medium text-[#D81B22]">01</p>
+              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Indian Manufacturing</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                Controllers, electronics, assemblies, and critical spares engineered in India.
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xs font-medium text-[#D81B22]">02</p>
+              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Integrated Protection</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                Detection, printing, verification, alarm, and belt-trip interlock in one controller.
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xs font-medium text-[#D81B22]">03</p>
+              <h2 className="mt-1 text-sm font-semibold text-[#072247]">AI Vision Verification</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                Counts every bag and flags missing prints on high-speed conveyors &amp; truck loaders.
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-xs font-medium text-[#D81B22]">04</p>
+              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Open-Platform Inks</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                Freedom to run technically compatible third-party DOD/CIJ inks without lock-in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CORE TECHNOLOGY — ONE CONTROLLER */}
+      <section className="bg-rj-band-sky border-b border-indigo-200/60 py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Our Core Technology</p>
+            <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#072247]">
+              One Controller. Complete Printing Protection.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#475569]">
+              RisingJet has developed an integrated MRP &amp; Batch Printing Controller that brings production-critical functions together in a single stainless steel control platform—reducing the need for multiple separate devices to detect failures and protect your line.
+            </p>
+          </div>
+
+          {/* 6-step protection sequence */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {PROTECTION_FLOW.map((item, idx) => (
+              <div
+                key={item.step}
+                className="relative flex flex-col justify-between rounded-md border border-[#E2E8F0] bg-white p-4"
+              >
+                <span className="font-mono text-xs font-medium tabular-nums text-[#D81B22]">
+                  {item.step}
+                </span>
+                <p className="mt-3 text-sm font-semibold leading-snug text-[#072247]">
+                  {item.label}
+                </p>
+                {idx < PROTECTION_FLOW.length - 1 && (
+                  <span
+                    className="mt-2 hidden text-xs text-[#94A3B8] lg:block"
+                    aria-hidden="true"
+                  >
+                    → Next
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Hardware Interactive Viewer + Capabilities */}
+          <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+            {/* Controller photo tabs */}
+            <div className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-1 border-b border-[#E2E8F0] bg-[#F1F5F9] p-1.5">
+                {CONTROLLER_VIEWS.map((view, idx) => (
+                  <button
+                    key={view.id}
+                    type="button"
+                    onClick={() => setActiveControllerIdx(idx)}
+                    className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      idx === activeControllerIdx
+                        ? 'bg-white text-[#072247] shadow-sm'
+                        : 'text-[#475569] hover:text-[#072247]'
+                    }`}
+                  >
+                    {view.label}
+                  </button>
+                ))}
+              </div>
+
+              <SafeImage
+                src={activeController.src}
+                alt={activeController.alt}
+                containerClassName="aspect-[16/10] w-full bg-[#E2E8F0]"
+                className="h-full w-full object-cover"
+              />
+
+              <div className="p-6">
+                <p className="font-mono text-xs text-[#64748B]">
+                  {activeController.specs.join(' · ')}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-[#072247]">
+                  {activeController.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  {activeController.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Integration List + Trip Callout */}
+            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-6 sm:p-7">
+                <h3 className="text-lg font-semibold text-[#072247]">
+                  Our Controller Can Integrate
+                </h3>
+                <ul className="mt-5 space-y-2.5">
+                  {CONTROLLER_INTEGRATIONS.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#334155]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D81B22]" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-rj-cta-vivid rounded-lg p-6 text-white shadow-sm sm:p-7">
+                <h3 className="text-lg font-semibold text-white">
+                  If Printing Stops — Production Doesn&apos;t Continue Blindly.
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+                  Where configured, if a printing failure occurs because of a controller, print head, ink, sensor, communication or related issue, the system generates an alarm and initiates a belt stop/trip to prevent non-printed bags from continuing down the line.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. AI CAMERA-BASED BAG COUNTING (DARK CONTRAST BAND) */}
+      <section className="bg-rj-band-navy py-20 text-white lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wide text-[#F87171]">
+                AI Camera-Based Bag Counting
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-white">
+                More Than Counting. Intelligent Print Verification.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-300">
+                Unlike conventional counters that simply count passing bags, RisingJet&apos;s machine vision system detects, counts, and verifies printed versus non-printed bags across production lines and truck loading conveyors.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300">
+              {AI_FLOW.map((step, i) => (
+                <span key={step} className="inline-flex items-center gap-2">
+                  <span className="font-semibold text-white">{step}</span>
+                  {i < AI_FLOW.length - 1 && <span aria-hidden="true">→</span>}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+            {/* Video switcher player */}
+            <div className="flex flex-col overflow-hidden rounded-lg border border-white/15 bg-[#072247] lg:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {AI_DEMOS.map((demo, idx) => (
+                    <button
+                      key={demo.id}
+                      type="button"
+                      onClick={() => setActiveAiDemoIdx(idx)}
+                      className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        idx === activeAiDemoIdx
+                          ? 'bg-white text-[#072247]'
+                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      {demo.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const match = VIDEO_GALLERY.find((v) => v.id === activeAiDemo.id);
+                    if (match) onSelectVideo(match);
+                  }}
+                  className="cursor-pointer whitespace-nowrap px-2 text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                >
+                  Open Fullscreen
+                </button>
+              </div>
+
+              <div className="relative aspect-video w-full bg-black">
+                <video
+                  key={activeAiDemo.src}
+                  src={activeAiDemo.src}
+                  controls
+                  playsInline
+                  muted
+                  loop
+                  autoPlay
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              <div className="px-5 py-4">
+                <p className="text-sm text-slate-200">{activeAiDemo.caption}</p>
+              </div>
+            </div>
+
+            {/* Monitoring capabilities */}
+            <div className="flex flex-col justify-between rounded-lg border border-white/15 bg-[#072247] p-6 sm:p-8 lg:col-span-4">
+              <div>
+                <h3 className="text-lg font-semibold text-white">Real-Time Line Monitoring</h3>
+                <p className="mt-2 text-sm text-slate-300">
+                  Creates an added layer of production monitoring and printing assurance across:
+                </p>
+                <ul className="mt-6 divide-y divide-white/10">
+                  {AI_MONITORED_ITEMS.map((item, idx) => (
+                    <li key={item} className="flex items-center gap-3 py-3 text-sm text-slate-100">
+                      <span className="font-mono text-xs tabular-nums text-[#F87171]">
+                        0{idx + 1}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="mt-8 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-[#072247] transition-colors hover:bg-slate-100"
+              >
+                <span>Explore AI Vision Services</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. BUILT IN INDIA & OPEN BY DESIGN */}
+      <section className="bg-rj-band-warm border-b border-orange-200/60 py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            {/* Made in India */}
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">
+                Built in India. Designed for Industry.
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.6rem,2.6vw,2.15rem)] font-bold tracking-tight text-[#072247]">
+                A New Alternative to Imported Industrial Printing Systems
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#475569]">
+                RisingJet develops Indian alternatives to industrial printing and automation equipment traditionally procured from overseas markets. Our objective is to manufacture machines, controllers, and critical spare parts in India—giving industries greater control over uptime, maintenance, and long-term operating costs.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#E2E8F0] pt-6">
+                {['Indian Technology', 'Indian Manufacturing', 'Indian Spares', 'Indian Technical Support'].map(
+                  (pillar, i) => (
+                    <div key={pillar}>
+                      <span className="font-mono text-xs text-[#64748B]">0{i + 1}</span>
+                      <p className="mt-1 text-base font-semibold text-[#072247]">{pillar}</p>
+                    </div>
+                  ),
+                )}
+              </div>
+            </div>
+
+            {/* Open by Design */}
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-7 sm:p-9 lg:col-span-6">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Open by Design</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#072247]">
+                Technology Without Unnecessary Vendor Lock-In
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                Our open and flexible architecture, subject to technical compatibility, lets customers use suitable third-party inks (DOD ink, solvent, CIJ ink, makeup &amp; cleaner) rather than restricting operations to one proprietary ink source.
+              </p>
+
+              <div className="mt-6">
+                <p className="text-xs font-semibold text-[#072247]">
+                  Your Machine. Your Choice. Evaluate Inks Based On:
+                </p>
+                <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                  {['Performance', 'Quality', 'Availability', 'Cost', 'Local Sourcing', 'Application Fit'].map(
+                    (factor) => (
+                      <div key={factor} className="flex items-center gap-2 text-sm text-[#334155]">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-[#072247]" aria-hidden="true" />
+                        <span>{factor}</span>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+
+              <p className="mt-6 border-t border-[#E2E8F0] pt-4 text-xs leading-relaxed text-[#64748B]">
+                Ink compatibility depends on the specific print-head technology, ink chemistry, and application. RisingJet evaluates and configures systems for technically suitable inks.
+              </p>
+            </div>
+          </div>
+
+          {/* Hardware & Consumables Photo Grid */}
+          <div className="mt-16">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight text-[#072247]">
+                  Print Heads &amp; Industrial Consumables
+                </h3>
+                <p className="mt-1.5 text-sm text-[#475569]">
+                  Real RisingJet hardware engineered for dusty, high-speed bagging environments.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('contact', 'consultation-form')}
+                className="cursor-pointer self-start whitespace-nowrap text-sm font-semibold text-[#072247] underline-offset-4 hover:text-[#D81B22] hover:underline sm:self-auto"
+              >
+                Request Ink &amp; Spares Pricing →
+              </button>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+              {HARDWARE_SHOWCASE.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
+                >
+                  <SafeImage
+                    src={item.image}
+                    alt={item.alt}
+                    containerClassName="aspect-[4/3] w-full bg-[#F1F5F9]"
+                    className="h-full w-full object-cover"
+                    rotationClass={item.rotationClass}
+                  />
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="text-xs font-medium text-[#64748B]">
+                      {item.category}
+                    </p>
+                    <h4 className="mt-1 text-sm font-semibold leading-snug text-[#072247]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 font-mono text-[11px] text-[#64748B]">{item.meta}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. REAL PRINT SAMPLES GALLERY */}
+      <section className="bg-rj-band-teal border-b border-teal-200/60 py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Print Quality Proof</p>
+            <h2 className="mt-2 text-[clamp(1.65rem,2.8vw,2.25rem)] font-bold tracking-tight text-[#072247]">
+              Actual Bag Printing Results on Moving Lines
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
+              Unedited field photographs capturing dot-matrix clarity, contrast, and registration across cement HDPE/PP woven bags in active packing plants.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PRINT_SAMPLES.map((sample) => (
+              <figure
+                key={sample.id}
+                className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
+              >
+                <SafeImage
+                  src={sample.image}
+                  alt={sample.alt}
+                  containerClassName="aspect-[4/3] w-full bg-[#E2E8F0]"
+                  className="h-full w-full object-cover"
+                  rotationClass={sample.rotationClass}
+                />
+                <figcaption className="flex flex-1 flex-col p-4">
+                  <p className="text-sm font-semibold text-[#072247]">{sample.title}</p>
+                  <p className="mt-1 font-mono text-xs text-[#64748B]">{sample.subtitle}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. LIVE FIELD VIDEOS GALLERY */}
+      <section id="field-proof" className="bg-rj-band-indigo scroll-mt-36 border-b border-indigo-200/60 py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Live Plant Recordings</p>
+              <h2 className="mt-2 text-[clamp(1.65rem,2.8vw,2.25rem)] font-bold tracking-tight text-[#072247]">
+                Field Demonstrations &amp; Validation Videos
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
+                Inspect actual high-speed bag printing trials, AI bag counting on attached bags, MRP interlock checks, and cloth-rubbing ink adhesion tests.
+              </p>
+            </div>
+
+            {/* Functional Filter Segmented Bar */}
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F1F5F9] p-1">
+              {[
+                { key: 'all', label: 'All Videos (8)' },
+                { key: 'printing', label: 'Bag Printing' },
+                { key: 'ai-vision', label: 'AI Vision' },
+                { key: 'adhesion', label: 'Ink Rub Test' },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setVideoFilter(tab.key as typeof videoFilter)}
+                  className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    videoFilter === tab.key
+                      ? 'bg-white text-[#072247] shadow-sm'
+                      : 'text-[#475569] hover:text-[#072247]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredVideos.map((asset) => (
+              <VideoCard key={asset.id} asset={asset} onSelect={onSelectVideo} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. WHAT WE DO & WHY RISINGJET */}
+      <section className="bg-rj-band-warm border-b border-rose-200/60 py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
+            {/* What We Do */}
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">What We Do</p>
+              <h2 className="mt-2 text-[clamp(1.65rem,2.6vw,2.15rem)] font-bold tracking-tight text-[#072247]">
+                From Printing to Intelligent Production
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                Printing + Detection + Verification + Counting + Automation + Monitoring
+              </p>
+
+              <div className="mt-8 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
+                {WHAT_WE_DO.map((item, idx) => (
+                  <div key={item.title} className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-4">
+                    <div className="sm:col-span-5">
+                      <span className="font-mono text-xs text-[#64748B]">0{idx + 1}</span>
+                      <h3 className="mt-0.5 text-base font-semibold text-[#072247]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#475569] sm:col-span-7 sm:self-center">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Why RisingJet */}
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Why RisingJet</p>
+              <h2 className="mt-2 text-[clamp(1.65rem,2.6vw,2.15rem)] font-bold tracking-tight text-[#072247]">
+                Engineered for Indian Plants
+              </h2>
+              <div className="mt-8 space-y-4">
+                {WHY_RISINGJET.map((reason) => (
+                  <div
+                    key={reason.title}
+                    className="rounded-lg border border-[#E2E8F0] bg-white p-4"
+                  >
+                    <h3 className="text-sm font-semibold text-[#072247]">{reason.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                      {reason.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Engineering Process Strip */}
+          <div className="mt-16 rounded-lg border border-[#E2E8F0] bg-white p-7 sm:p-10">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight text-[#072247]">
+                  Designed Around Your Production Line
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
+                  Every production line is different. RisingJet provides application-specific engineering—from a single printing installation to a multi-line centralized MRP system.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="cursor-pointer self-start whitespace-nowrap text-sm font-semibold text-[#072247] underline-offset-4 hover:text-[#D81B22] hover:underline lg:self-auto"
+              >
+                View All 14 Services →
+              </button>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {ENGINEERING_PROCESS.map((stage, idx) => (
+                <div key={stage} className="border-t border-[#072247]/20 pt-3">
+                  <span className="font-mono text-xs tabular-nums text-[#D81B22]">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-1 text-base font-semibold text-[#072247]">{stage}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. BOTTOM CONVERSION BAND */}
+      <section className="bg-rj-band-sky py-20">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="bg-rj-cta-vivid flex flex-col items-start justify-between gap-8 rounded-lg px-7 py-12 text-white shadow-md sm:px-12 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wide text-slate-300">
+                RisingJet Automation Solutions Pvt. Ltd.
+              </p>
+              <h2 className="mt-2 text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold tracking-tight text-white">
+                Beyond Printing. Intelligent Automation.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-200">
+                Planning to replace an imported printer, automate bag counting, add missing-print belt protection, or integrate centralized MRP control? Speak directly with our engineering team.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact', 'consultation-form')}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md bg-[#D81B22] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#B8141A]"
+            >
+              <span>Request Technical Consultation</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
