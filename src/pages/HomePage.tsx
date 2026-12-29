@@ -595,35 +595,53 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
       </section>
 
       {/* 6. LIVE FIELD VIDEOS GALLERY */}
-      <section id="field-proof" className="bg-rj-band-indigo scroll-mt-36 border-b border-indigo-200/60 py-20 lg:py-24">
+      <section id="field-proof" className="bg-rj-band-indigo scroll-mt-36 border-b-2 border-indigo-300/70 py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">Live Plant Recordings</p>
-              <h2 className="mt-2 text-[clamp(1.65rem,2.8vw,2.25rem)] font-bold tracking-tight text-[#072247]">
+              <p className="text-sm font-bold tracking-wide text-[#D81B22]">Live Plant Recordings</p>
+              <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-tight text-[#072247]">
                 Field Demonstrations &amp; Validation Videos
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
+              <p className="mt-3 text-[15px] font-medium leading-relaxed text-[#334155]">
                 Inspect actual high-speed bag printing trials, AI bag counting on attached bags, MRP interlock checks, and cloth-rubbing ink adhesion tests.
               </p>
             </div>
 
-            {/* Functional Filter Segmented Bar */}
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F1F5F9] p-1">
+            {/* Bold Color-Highlighted Filter Bar */}
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-indigo-200 bg-white/90 p-2 shadow-sm">
               {[
-                { key: 'all', label: 'All Videos (8)' },
-                { key: 'printing', label: 'Bag Printing' },
-                { key: 'ai-vision', label: 'AI Vision' },
-                { key: 'adhesion', label: 'Ink Rub Test' },
+                {
+                  key: 'all',
+                  label: 'All Videos (8)',
+                  active: 'bg-[#072247] text-white border-[#072247] shadow-md ring-2 ring-[#072247]/25',
+                  inactive: 'bg-[#DBEAFE] text-[#072247] border-[#93C5FD] hover:bg-[#BFDBFE]',
+                },
+                {
+                  key: 'printing',
+                  label: 'Bag Printing',
+                  active: 'bg-[#D81B22] text-white border-[#D81B22] shadow-md ring-2 ring-[#D81B22]/25',
+                  inactive: 'bg-[#FFE4E6] text-[#9F1239] border-[#FDA4AF] hover:bg-[#FECDD3]',
+                },
+                {
+                  key: 'ai-vision',
+                  label: 'AI Vision',
+                  active: 'bg-[#0284C7] text-white border-[#0284C7] shadow-md ring-2 ring-[#0284C7]/25',
+                  inactive: 'bg-[#E0F2FE] text-[#075985] border-[#7DD3FC] hover:bg-[#BAE6FD]',
+                },
+                {
+                  key: 'adhesion',
+                  label: 'Ink Rub Test',
+                  active: 'bg-[#0F766E] text-white border-[#0F766E] shadow-md ring-2 ring-[#0F766E]/25',
+                  inactive: 'bg-[#CCFBF1] text-[#115E59] border-[#5EEAD4] hover:bg-[#99F6E4]',
+                },
               ].map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setVideoFilter(tab.key as typeof videoFilter)}
-                  className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    videoFilter === tab.key
-                      ? 'bg-white text-[#072247] shadow-sm'
-                      : 'text-[#475569] hover:text-[#072247]'
+                  className={`cursor-pointer whitespace-nowrap rounded-md border px-4 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] ${
+                    videoFilter === tab.key ? tab.active : tab.inactive
                   }`}
                 >
                   {tab.label}

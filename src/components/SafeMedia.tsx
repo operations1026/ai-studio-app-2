@@ -53,21 +53,72 @@ interface VideoCardProps {
   onSelect: (asset: MediaAsset) => void;
 }
 
+const VIDEO_CARD_THEME: Record<
+  MediaAsset['category'],
+  {
+    border: string;
+    topBar: string;
+    tagText: string;
+    subtitleText: string;
+    playBg: string;
+    footerBg: string;
+    specsText: string;
+  }
+> = {
+  printing: {
+    border: 'border-[#FDA4AF] hover:border-[#D81B22]',
+    topBar: 'border-t-4 border-t-[#D81B22]',
+    tagText: 'text-[#FFE4E6]',
+    subtitleText: 'text-[#BE123C]',
+    playBg: 'bg-[#D81B22] text-white',
+    footerBg: 'bg-[#FFF1F2] border-t border-[#FECDD3]',
+    specsText: 'text-[#9F1239]',
+  },
+  'ai-vision': {
+    border: 'border-[#7DD3FC] hover:border-[#0284C7]',
+    topBar: 'border-t-4 border-t-[#0284C7]',
+    tagText: 'text-[#E0F2FE]',
+    subtitleText: 'text-[#0369A1]',
+    playBg: 'bg-[#0284C7] text-white',
+    footerBg: 'bg-[#F0F9FF] border-t border-[#BAE6FD]',
+    specsText: 'text-[#075985]',
+  },
+  adhesion: {
+    border: 'border-[#5EEAD4] hover:border-[#0F766E]',
+    topBar: 'border-t-4 border-t-[#0F766E]',
+    tagText: 'text-[#CCFBF1]',
+    subtitleText: 'text-[#0F766E]',
+    playBg: 'bg-[#0F766E] text-white',
+    footerBg: 'bg-[#F0FDFA] border-t border-[#99F6E4]',
+    specsText: 'text-[#115E59]',
+  },
+  hardware: {
+    border: 'border-[#93C5FD] hover:border-[#072247]',
+    topBar: 'border-t-4 border-t-[#072247]',
+    tagText: 'text-[#DBEAFE]',
+    subtitleText: 'text-[#072247]',
+    playBg: 'bg-[#072247] text-white',
+    footerBg: 'bg-[#EFF6FF] border-t border-[#BFDBFE]',
+    specsText: 'text-[#1E3A8A]',
+  },
+};
+
 export function VideoCard({ asset, onSelect }: VideoCardProps) {
   const isMov = asset.src.toLowerCase().endsWith('.mov');
+  const theme = VIDEO_CARD_THEME[asset.category];
 
   return (
     <button
       type="button"
       onClick={() => onSelect(asset)}
-      className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white text-left transition-colors duration-150 hover:border-[#072247] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
+      className={`group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-lg border-2 bg-white text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2 ${theme.border} ${theme.topBar}`}
     >
       <div className="relative aspect-video w-full overflow-hidden bg-[#04152D]">
         {asset.poster ? (
           <img
             src={asset.poster}
             alt={asset.title}
-            className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover opacity-95 transition-transform duration-300 group-hover:scale-[1.04]"
             loading="lazy"
           />
         ) : (
@@ -76,38 +127,41 @@ export function VideoCard({ asset, onSelect }: VideoCardProps) {
             muted
             playsInline
             preload="metadata"
-            className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover opacity-95 transition-transform duration-300 group-hover:scale-[1.04]"
           />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#04152D]/85 via-[#04152D]/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#04152D]/90 via-[#04152D]/25 to-transparent"
           aria-hidden="true"
         />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#072247] shadow-md transition-transform duration-150 group-hover:scale-110">
-            <Play className="ml-0.5 h-5 w-5 fill-[#072247]" aria-hidden="true" />
+          <span
+            className={`flex h-12 w-12 items-center justify-center rounded-full shadow-lg ring-2 ring-white/90 transition-transform duration-150 group-hover:scale-110 ${theme.playBg}`}
+          >
+            <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
           </span>
         </div>
-        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-medium text-white/95">
+        <div className={`absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-bold ${theme.tagText}`}>
           <span>{asset.tag}</span>
-          {isMov && <span className="font-mono text-[11px] text-white/80">MOV</span>}
+          {isMov && <span className="font-mono text-[11px] font-bold text-[#FEF08A]">MOV</span>}
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-medium text-[#64748B]">{asset.subtitle}</p>
-        <h3 className="mt-1.5 text-base font-semibold leading-snug text-[#0F172A] group-hover:text-[#072247]">
+        <p className={`text-xs font-bold ${theme.subtitleText}`}>{asset.subtitle}</p>
+        <h3 className="mt-1.5 text-base font-bold leading-snug text-[#072247] group-hover:text-[#D81B22]">
           {asset.title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#475569]">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#334155]">
           {asset.description}
         </p>
-        {asset.specs && asset.specs.length > 0 && (
-          <p className="mt-auto pt-4 text-xs text-[#64748B]">
-            {asset.specs.join(' · ')}
-          </p>
-        )}
       </div>
+
+      {asset.specs && asset.specs.length > 0 && (
+        <div className={`px-5 py-3 text-xs font-bold ${theme.footerBg} ${theme.specsText}`}>
+          {asset.specs.join(' · ')}
+        </div>
+      )}
     </button>
   );
 }
