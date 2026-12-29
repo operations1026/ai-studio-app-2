@@ -169,17 +169,16 @@ export const AI_MONITORED_ITEMS = [
 
 export const VIDEO_GALLERY: MediaAsset[] = [
   {
-    id: 'print-trial-nuvoco',
-    title: 'High-Speed Cement Bag MRP Printing Trial',
-    subtitle: 'Nuvoco PSC Conveyor Line · Dual-Line Coding',
+    id: 'paper-bag-printing-1',
+    title: 'High-Speed Conveyor Printing on Shree Cement Bags',
+    subtitle: 'Magna Solid Concrete · Continuous Production Line',
     category: 'printing',
     type: 'video',
-    src: ASSETS.videoPrintTrial,
-    poster: ASSETS.printTrialImage,
+    src: ASSETS.videoPaperBags1,
     tag: 'Live Plant Trial',
     description:
-      'Continuous real-time DOD batch and MRP printing on cement bags moving onto a truck loader conveyor, printing batch code, week/month/year, plant code, and ₹460 MRP cleanly across every bag.',
-    specs: ['HDPE/PP Woven Bag', 'Truck Loader Conveyor', 'Sharp Dot-Matrix Print'],
+      'Consistent, bold black batch code printing on high-speed moving Shree Cement (Magna Solid Concrete) kraft paper bags with accurate positional registration along the side gusset.',
+    specs: ['Shree Cement / Kraft Paper', 'Consistent Position', 'High Conveyor Speed'],
   },
   {
     id: 'ai-mrp-interlock',
@@ -220,7 +219,7 @@ export const VIDEO_GALLERY: MediaAsset[] = [
   {
     id: 'ink-rub-test',
     title: 'Ink Adhesion & Rubbing Resistance Test',
-    subtitle: 'Kraft Paper Cement Bag · Immediate Dry Check',
+    subtitle: 'Shree Cement Kraft Paper Bag · Immediate Dry Check',
     category: 'adhesion',
     type: 'video',
     src: ASSETS.videoInkRubTest,
@@ -228,18 +227,6 @@ export const VIDEO_GALLERY: MediaAsset[] = [
     description:
       'Immediately after printing on a moving conveyor line, the freshly coded cement bag is vigorously rubbed with a white cloth to validate rapid drying, crisp legibility, and zero smudging under handling.',
     specs: ['Rapid-Dry Formulation', 'Zero-Smudge Rub Test', 'High Contrast Black Ink'],
-  },
-  {
-    id: 'paper-bag-printing-1',
-    title: 'High-Speed Conveyor Printing on Kraft Paper Bags',
-    subtitle: 'Magna Solid Concrete · Continuous Production',
-    category: 'printing',
-    type: 'video',
-    src: ASSETS.videoPaperBags1,
-    tag: 'Paper Bag Line',
-    description:
-      'Consistent, bold black batch code printing on high-speed moving kraft paper cement bags with accurate positional registration along the side gusset.',
-    specs: ['Kraft Paper Substrate', 'Consistent Position', 'High Conveyor Speed'],
   },
   {
     id: 'paper-bag-printing-2',
@@ -482,7 +469,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Automated print monitoring',
       'Production-line integration',
     ],
-    videoId: 'print-trial-nuvoco',
+    videoId: 'paper-bag-printing-1',
   },
   {
     number: '04',

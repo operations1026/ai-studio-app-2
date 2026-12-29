@@ -75,7 +75,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
       ? VIDEO_GALLERY
       : VIDEO_GALLERY.filter((video) => video.category === videoFilter);
 
-  const heroVideoAsset = VIDEO_GALLERY.find((v) => v.id === 'print-trial-nuvoco') || VIDEO_GALLERY[0];
+  const heroVideoAsset = VIDEO_GALLERY.find((v) => v.id === 'paper-bag-printing-1') || VIDEO_GALLERY[0];
 
   return (
     <div className="bg-rj-hero-vivid text-[#0F172A]">
@@ -128,8 +128,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
             <div className="flex flex-col lg:col-span-6">
               <div className="relative flex min-h-[280px] flex-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#04152D]">
                 <video
-                  src={ASSETS.videoPrintTrial}
-                  poster={ASSETS.printTrialImage}
+                  src={ASSETS.videoPaperBags1}
                   autoPlay
                   loop
                   muted
@@ -142,7 +141,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                   <div>
-                    <p className="text-xs font-medium text-slate-300">Live Conveyor Trial · Cement Bagging Line</p>
+                    <p className="text-xs font-medium text-slate-300">Live Conveyor Trial · Shree Cement (Magna Solid Concrete)</p>
                     <p className="mt-1 text-base font-semibold text-white">
                       Print. Verify. Count. Protect.
                     </p>
@@ -612,7 +611,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
             {/* Functional Filter Segmented Bar */}
             <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F1F5F9] p-1">
               {[
-                { key: 'all', label: 'All Videos (9)' },
+                { key: 'all', label: 'All Videos (8)' },
                 { key: 'printing', label: 'Bag Printing' },
                 { key: 'ai-vision', label: 'AI Vision' },
                 { key: 'adhesion', label: 'Ink Rub Test' },
