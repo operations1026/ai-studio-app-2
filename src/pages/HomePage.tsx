@@ -236,21 +236,40 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
           <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Controller photo tabs */}
             <div className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-1 border-b border-[#E2E8F0] bg-[#F1F5F9] p-1.5">
-                {CONTROLLER_VIEWS.map((view, idx) => (
-                  <button
-                    key={view.id}
-                    type="button"
-                    onClick={() => setActiveControllerIdx(idx)}
-                    className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                      idx === activeControllerIdx
-                        ? 'bg-white text-[#072247] shadow-sm'
-                        : 'text-[#475569] hover:text-[#072247]'
-                    }`}
-                  >
-                    {view.label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2 border-b border-indigo-200 bg-gradient-to-r from-[#EFF6FF] via-[#FFF1F2] to-[#FEFCE8] p-3">
+                {CONTROLLER_VIEWS.map((view, idx) => {
+                  const colorStyles = [
+                    {
+                      active: 'bg-[#072247] text-white border-[#072247] shadow-md ring-2 ring-[#072247]/25',
+                      inactive: 'bg-[#DBEAFE] text-[#072247] border-[#93C5FD] hover:bg-[#BFDBFE]',
+                    },
+                    {
+                      active: 'bg-[#D81B22] text-white border-[#D81B22] shadow-md ring-2 ring-[#D81B22]/25',
+                      inactive: 'bg-[#FFE4E6] text-[#9F1239] border-[#FDA4AF] hover:bg-[#FECDD3]',
+                    },
+                    {
+                      active: 'bg-[#0F766E] text-white border-[#0F766E] shadow-md ring-2 ring-[#0F766E]/25',
+                      inactive: 'bg-[#CCFBF1] text-[#115E59] border-[#5EEAD4] hover:bg-[#99F6E4]',
+                    },
+                    {
+                      active: 'bg-[#C2410C] text-white border-[#C2410C] shadow-md ring-2 ring-[#C2410C]/25',
+                      inactive: 'bg-[#FFEDD5] text-[#9A3412] border-[#FDBA74] hover:bg-[#FED7AA]',
+                    },
+                  ];
+                  const style = colorStyles[idx % colorStyles.length];
+                  return (
+                    <button
+                      key={view.id}
+                      type="button"
+                      onClick={() => setActiveControllerIdx(idx)}
+                      className={`cursor-pointer whitespace-nowrap rounded-md border px-4 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] ${
+                        idx === activeControllerIdx ? style.active : style.inactive
+                      }`}
+                    >
+                      {view.label}
+                    </button>
+                  );
+                })}
               </div>
 
               <SafeImage
@@ -261,10 +280,10 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               />
 
               <div className="p-6">
-                <p className="font-mono text-xs text-[#64748B]">
+                <p className="font-mono text-xs font-bold text-[#D81B22]">
                   {activeController.specs.join(' · ')}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold text-[#072247]">
+                <h3 className="mt-2 text-xl font-bold text-[#072247]">
                   {activeController.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -331,22 +350,37 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
           <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Video switcher player */}
             <div className="flex flex-col overflow-hidden rounded-lg border border-white/15 bg-[#072247] lg:col-span-8">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-3">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {AI_DEMOS.map((demo, idx) => (
-                    <button
-                      key={demo.id}
-                      type="button"
-                      onClick={() => setActiveAiDemoIdx(idx)}
-                      className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                        idx === activeAiDemoIdx
-                          ? 'bg-white text-[#072247]'
-                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      {demo.label}
-                    </button>
-                  ))}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 bg-[#04152D]/60 p-3.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  {AI_DEMOS.map((demo, idx) => {
+                    const aiStyles = [
+                      {
+                        active: 'bg-[#E11D48] text-white border-[#FB7185] shadow-md ring-2 ring-[#E11D48]/40',
+                        inactive: 'bg-[#881337]/70 text-[#FFE4E6] border-[#FB7185]/60 hover:bg-[#9F1239]',
+                      },
+                      {
+                        active: 'bg-[#0284C7] text-white border-[#38BDF8] shadow-md ring-2 ring-[#0284C7]/40',
+                        inactive: 'bg-[#0C4A6E]/75 text-[#E0F2FE] border-[#38BDF8]/60 hover:bg-[#075985]',
+                      },
+                      {
+                        active: 'bg-[#D97706] text-white border-[#FBBF24] shadow-md ring-2 ring-[#D97706]/40',
+                        inactive: 'bg-[#78350F]/75 text-[#FEF3C7] border-[#FBBF24]/60 hover:bg-[#92400E]',
+                      },
+                    ];
+                    const style = aiStyles[idx % aiStyles.length];
+                    return (
+                      <button
+                        key={demo.id}
+                        type="button"
+                        onClick={() => setActiveAiDemoIdx(idx)}
+                        className={`cursor-pointer whitespace-nowrap rounded-md border px-4 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                          idx === activeAiDemoIdx ? style.active : style.inactive
+                        }`}
+                      >
+                        {demo.label}
+                      </button>
+                    );
+                  })}
                 </div>
                 <button
                   type="button"
@@ -354,7 +388,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
                     const match = VIDEO_GALLERY.find((v) => v.id === activeAiDemo.id);
                     if (match) onSelectVideo(match);
                   }}
-                  className="cursor-pointer whitespace-nowrap px-2 text-xs font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                  className="cursor-pointer whitespace-nowrap px-2 text-xs font-bold text-[#93C5FD] underline-offset-4 hover:text-white hover:underline"
                 >
                   Open Fullscreen
                 </button>

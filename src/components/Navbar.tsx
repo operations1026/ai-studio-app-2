@@ -50,27 +50,27 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full border-b-2 border-[#072247]/20 bg-gradient-to-r from-white via-[#EFF6FF] to-[#FFF1F2] shadow-md backdrop-blur-sm">
       {/* Top date & time bar */}
       <div className="bg-rj-cta-vivid text-white">
-        <div className="mx-auto flex h-8 max-w-[1280px] items-center justify-between gap-4 px-5 text-xs sm:px-8">
-          <span className="hidden font-medium text-slate-300 sm:inline">
+        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-4 px-5 text-xs sm:px-8">
+          <span className="hidden font-bold tracking-wide text-white sm:inline">
             RisingJet Automation Solutions Pvt. Ltd.
           </span>
-          <div className="ml-auto flex items-center gap-3 font-mono tabular-nums text-[11px] sm:text-xs">
-            <span className="text-slate-200">{datePart}</span>
-            <span className="text-slate-400" aria-hidden="true">|</span>
-            <span className="font-medium text-white">{timePart}</span>
+          <div className="ml-auto flex items-center gap-3 font-mono text-xs font-bold tabular-nums text-white">
+            <span>{datePart}</span>
+            <span className="text-white/60" aria-hidden="true">|</span>
+            <span className="text-[#FEF08A]">{timePart}</span>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto flex h-[80px] max-w-[1280px] items-center justify-between gap-8 px-5 sm:h-[92px] sm:px-8">
-        {/* Zone 1: Single enlarged brand element */}
+      <div className="mx-auto flex h-[84px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:h-[96px] sm:px-8 lg:gap-8">
+        {/* Zone 1: Highlighted enlarged brand logo */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
-          className="flex shrink-0 cursor-pointer items-center whitespace-nowrap py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
+          className="flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
           aria-label="RisingJet Automation Solutions Home"
         >
           <img
@@ -80,8 +80,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           />
         </button>
 
-        {/* Zone 2: Clean single-line text navigation links */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
+        {/* Zone 2: Bold, color-highlighted navigation links */}
+        <nav
+          className="hidden items-center gap-2 rounded-lg border border-[#BFDBFE] bg-white/90 p-1.5 shadow-xs md:flex"
+          aria-label="Primary Navigation"
+        >
           {NAV_LINKS.map((link) => {
             const isActive = !link.sectionId && currentPage === link.page;
             return (
@@ -89,14 +92,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 key={link.label}
                 type="button"
                 onClick={() => handleLinkClick(link.page, link.sectionId)}
-                className={`relative shrink-0 cursor-pointer whitespace-nowrap py-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2 ${
-                  isActive ? 'text-[#072247]' : 'text-[#475569] hover:text-[#072247]'
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 py-2 text-[15px] font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-1 ${
+                  isActive
+                    ? 'bg-[#072247] text-white shadow-sm ring-1 ring-[#072247]'
+                    : 'text-[#072247] hover:bg-[#DBEAFE] hover:text-[#072247]'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <span
-                    className="absolute inset-x-0 -bottom-[2px] h-[2px] bg-[#D81B22]"
+                    className="absolute inset-x-3 bottom-1 h-[2.5px] rounded-full bg-[#F87171]"
                     aria-hidden="true"
                   />
                 )}
@@ -105,12 +110,12 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action */}
+        {/* Zone 3: Single highlighted primary action */}
         <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={() => handleLinkClick('contact', 'consultation-form')}
-            className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-md bg-[#072247] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#10325E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2 sm:inline-flex"
+            className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-md bg-[#D81B22] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#B8141A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D81B22] focus-visible:ring-offset-2 sm:inline-flex"
           >
             Request Consultation
           </button>
@@ -118,7 +123,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[#E2E8F0] text-[#072247] transition-colors hover:bg-[#F1F5F9] md:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border-2 border-[#072247]/20 bg-white text-[#072247] shadow-xs transition-colors hover:bg-[#DBEAFE] md:hidden"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -129,8 +134,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="border-b border-[#E2E8F0] bg-white px-5 pb-6 pt-3 shadow-lg md:hidden">
-          <nav className="flex flex-col divide-y divide-[#F1F5F9]" aria-label="Mobile Navigation">
+        <div className="border-b-2 border-[#072247]/15 bg-gradient-to-b from-white to-[#EFF6FF] px-5 pb-6 pt-3 shadow-lg md:hidden">
+          <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive = !link.sectionId && currentPage === link.page;
               return (
@@ -138,12 +143,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   key={link.label}
                   type="button"
                   onClick={() => handleLinkClick(link.page, link.sectionId)}
-                  className={`flex h-12 w-full cursor-pointer items-center justify-between text-left text-base font-medium transition-colors ${
-                    isActive ? 'text-[#D81B22]' : 'text-[#0F172A] hover:text-[#072247]'
+                  className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-md px-4 text-left text-base font-bold transition-colors ${
+                    isActive
+                      ? 'bg-[#072247] text-white shadow-sm'
+                      : 'text-[#072247] hover:bg-[#DBEAFE]'
                   }`}
                 >
                   <span>{link.label}</span>
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#D81B22]" aria-hidden="true" />}
+                  {isActive && <span className="h-2 w-2 rounded-full bg-[#F87171]" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -151,7 +158,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleLinkClick('contact', 'consultation-form')}
-            className="mt-4 flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#072247] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#10325E]"
+            className="mt-4 flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#D81B22] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B8141A]"
           >
             Request Technical Consultation
           </button>
