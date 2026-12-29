@@ -61,6 +61,15 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('home', 'centralized-mrp')}
+                  className="cursor-pointer transition-colors hover:text-white"
+                >
+                  Centralized MRP &amp; Integration
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('home', 'field-proof')}
                   className="cursor-pointer transition-colors hover:text-white"
                 >

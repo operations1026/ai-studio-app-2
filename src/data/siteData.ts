@@ -31,18 +31,12 @@ export interface ServiceItem {
 
 export const ASSETS = {
   logo: '/assets/aistudio/Logo_bfb816bb.png',
-  // Controller hardware
-  controllerTop: '/assets/aistudio/Controller_Top_dc4c8ff1.jpeg',
-  controllerFront: '/assets/aistudio/Controller_Front_ea643d11.jpeg',
-  controllerSide: '/assets/aistudio/Controller_Side_7dc8a99a.jpeg',
-  // Print heads
-  printHeadFront: '/assets/aistudio/Print_head_Front_2fdcfd23.jpeg',
-  printHeadSide: '/assets/aistudio/Print_head_Side_69c78d5d.jpeg',
-  printHeadTop: '/assets/aistudio/Print_head_Top_e9c73a64.jpeg',
-  // Consumables
-  blackInk: '/assets/aistudio/Black_Ink_de60a536.jpeg',
-  solventWash: '/assets/aistudio/Solvent_Wash_Solution_4bb70aa5.jpeg',
-  // Printed bag photography
+  // New studio hardware & consumables composite sheets
+  controllerStudio: '/assets/aistudio/Controller_Images_225a1574.jpeg',
+  printHeadStudio: '/assets/aistudio/Print_Head_Images_01c3abea.jpeg',
+  inkSolventStudio: '/assets/aistudio/INK___Solvent_ac28378b.jpeg',
+  sparePartsStudio: '/assets/aistudio/Spare_Parts_and_Consumables_2aa0019d.jpeg',
+  // Printed bag field photography
   printTrialImage: '/assets/aistudio/Print_Trail_image_ad9bdfb9.jpeg',
   bagPrintings: '/assets/aistudio/Bag_Printings_121a5ef9.jpeg',
   bagPrintingClose: '/assets/aistudio/Bag_Printing_e448074e.jpeg',
@@ -55,6 +49,7 @@ export const ASSETS = {
   videoPaperBags1: '/assets/aistudio/Bag_Printing_Video_Paper_Bags_42317503.mp4',
   videoPaperBags2: '/assets/aistudio/Bag_Printing_Video2_b71f4d74.mp4',
   videoAiCounterAttached: '/assets/aistudio/AI_Based_Bag_Counter_attached_bag_8bcfc1ee.mp4',
+  videoAiCounterDust: '/assets/aistudio/AI_Based_Bagcounter_974b687e.mp4',
   videoAiMrpInterlock: '/assets/aistudio/AI_Based_MRP_Check_Interlock_ac520303.mp4',
   videoAiMrpInterlockMov: '/assets/aistudio/AI_Based_MRP_Check_Interlock_4c9c6d28.mov',
 } as const;
@@ -107,34 +102,44 @@ export const COMPANY_INFO = {
 
 export const CONTROLLER_VIEWS = [
   {
-    id: 'top',
-    label: 'Operator Console',
+    id: 'controller',
+    label: 'Controller (RJA/DOD/PRO)',
     title: 'Dual-Head Stainless Steel Controller (RJA/DOD/PRO)',
     description:
-      'Industrial membrane QWERTY keyboard with dedicated Head 1, Head 2, User, and Main Menu keys plus Indian Rupee (₹) symbol key for fast MRP updates on the bagging floor.',
-    src: ASSETS.controllerTop,
-    alt: 'Top view of RisingJet RJA/DOD/PRO stainless steel industrial MRP printing controller showing QWERTY membrane keypad and ₹ symbol key',
-    specs: ['Dual-Head Control', '₹ MRP Shortcut Key', 'Stainless Steel Enclosure'],
+      'Complete stainless steel console with membrane QWERTY keyboard, dedicated Head 1, Head 2, User & Main Menu keys, ₹ MRP shortcut key, rear HEAD-1/HEAD-2 ports, Ethernet interface, and engraved Made-in-India nameplate.',
+    src: ASSETS.controllerStudio,
+    alt: 'Studio sheet of RisingJet RJA/DOD/PRO stainless steel industrial MRP printing controller showing top keyboard, rear HEAD-1/HEAD-2/Ethernet ports, and side nameplate',
+    specs: ['Model: RJA/DOD/PRO', 'Dual-Head & Ethernet', 'Made in India'],
   },
   {
-    id: 'front',
-    label: 'Rear I/O Panel',
-    title: 'HEAD-1, HEAD-2 & Ethernet Connectivity',
+    id: 'printhead',
+    label: '7-Dot Print Head',
+    title: 'RisingJet 15.0 Stainless Steel DOD Print Head',
     description:
-      'Shielded industrial D-sub head connectors, switched AC mains input, and dedicated Ethernet port for centralized multi-line MRP management and PLC integration.',
-    src: ASSETS.controllerFront,
-    alt: 'Rear panel of RisingJet controller showing POWER switch, HEAD-1, HEAD-2 ports, and Ethernet port',
-    specs: ['HEAD-1 & HEAD-2 Ports', 'Ethernet Network Interface', 'Switched Industrial Power'],
+      'Multi-angle view of the sealed 7-nozzle stainless steel print head assembly with precision orifice plate, D-sub & circular industrial connectors, and rugged dust-resistant housing built for cement and fertilizer plants.',
+    src: ASSETS.printHeadStudio,
+    alt: 'Six-angle studio sheet of RisingJet 7-dot stainless steel DOD print head assembly',
+    specs: ['7-Dot Nozzle Plate', 'Shielded Connectors', 'Cement Plant Ready'],
   },
   {
-    id: 'side',
-    label: 'Nameplate & Build',
-    title: 'Model RJA/DOD/PRO — Manufactured in India',
+    id: 'consumables',
+    label: 'Ink & Solvent (5L)',
+    title: 'Black Ink & Solvent Wash Solution (5 Litres Each)',
     description:
-      'Heavy-gauge brushed stainless steel housing engineered for cement, fertilizer, and chemical plant environments with full domestic spare-part serviceability.',
-    src: ASSETS.controllerSide,
-    alt: 'Side view of RisingJet controller displaying engraved model number RJA/DOD/PRO, serial number RJA/CTR/000101, MFG Year 2026, Made in India',
-    specs: ['Model: RJA/DOD/PRO', 'Mfg. Year: 2026', 'Made in India'],
+      'Fast-drying, high-contrast industrial black ink (Batch RJA202611BINK) paired with dedicated solvent wash solution (Batch RJA202611SOL) for clean nozzle maintenance and smudge-free coding.',
+    src: ASSETS.inkSolventStudio,
+    alt: 'RisingJet 5 Litre Black Ink and 5 Litre Solvent Wash Solution cans side by side',
+    specs: ['5L Black Ink', '5L Solvent Wash', 'Open-Platform Compatible'],
+  },
+  {
+    id: 'spares',
+    label: 'Spare Parts Catalog',
+    title: 'Components & Consumables — Complete Local Support',
+    description:
+      'Full 12-item lineup of locally supported spares: print heads, open print head, controller, 25-pin data cable, solenoid, plunger, magnet/articulation, ink & solvent, nozzle plate O-ring, ink tank O-ring, slug rubber, and SS tube.',
+    src: ASSETS.sparePartsStudio,
+    alt: 'RisingJet Industrial DOD Printing System Components and Consumables catalog showing 12 parts and spares',
+    specs: ['12 Catalog Items', 'Indian Spares Supply', 'Rapid Availability'],
   },
 ];
 
@@ -199,6 +204,18 @@ export const VIDEO_GALLERY: MediaAsset[] = [
     description:
       'Intelligent bounding-box detection accurately separates and counts tightly grouped, stacked, or touching cement bags passing through high-speed loading chutes where conventional optical counters miss counts.',
     specs: ['Attached-Bag Separation', 'Chute & Conveyor Ready', 'Multi-Bag Tracking'],
+  },
+  {
+    id: 'ai-counter-dust',
+    title: 'AI Bag Counting in Heavy Cement Dust',
+    subtitle: 'Camera 694LM1 · High-Dust Conveyor Environment',
+    category: 'ai-vision',
+    type: 'video',
+    src: ASSETS.videoAiCounterDust,
+    tag: 'AI Dust-Proof Counting',
+    description:
+      'Overhead AI machine vision counting cement bags reliably even under thick airborne cement dust clouds (total_bag_passed: 0 → 8), maintaining accurate tracking where conventional sensors struggle.',
+    specs: ['Heavy-Dust Operation', 'Overhead Line View', 'Accurate Bag Count'],
   },
   {
     id: 'ink-rub-test',
@@ -266,59 +283,48 @@ export const VIDEO_GALLERY: MediaAsset[] = [
 
 export const HARDWARE_SHOWCASE = [
   {
-    id: 'head-front',
-    title: '7-Dot DOD Print Head — Nozzle Face',
+    id: 'controller-studio',
+    title: 'RisingJet RJA/DOD/PRO Controller',
+    category: 'Control System',
+    meta: 'Model RJA/DOD/PRO · Dual-Head & Ethernet · Made in India',
+    image: ASSETS.controllerStudio,
+    alt: 'RisingJet RJA/DOD/PRO stainless steel controller front, top keyboard, rear ports, and side nameplate view',
+    rotationClass: '',
+    description:
+      'Brushed stainless steel console integrating Head 1 & Head 2 control, QWERTY membrane keypad with ₹ key, Ethernet interface, and alarm/belt-trip protection logic.',
+  },
+  {
+    id: 'print-head-studio',
+    title: '7-Dot DOD Print Head — Full View',
     category: 'Print Head',
-    meta: 'RisingJet 15.0 · Stainless Faceplate',
-    image: ASSETS.printHeadFront,
-    alt: 'Front nozzle plate of RisingJet 7-dot industrial DOD print head',
-    rotationClass: 'rotate-180',
-    description:
-      'Precision-machined 7-nozzle stainless steel orifice plate designed for sharp, high-contrast dot-matrix character printing on rough HDPE, PP woven, and kraft paper surfaces.',
-  },
-  {
-    id: 'head-pair',
-    title: 'Dual-Head Industrial Print Assemblies',
-    category: 'Print Head',
-    meta: 'Matched Stainless Housings',
-    image: ASSETS.printHeadSide,
-    alt: 'Pair of RisingJet stainless steel DOD print head assemblies',
+    meta: 'RisingJet 15.0 · Stainless Nozzle Plate & Sealed Body',
+    image: ASSETS.printHeadStudio,
+    alt: 'Six-angle studio showcase of RisingJet 7-dot industrial DOD print head assembly',
     rotationClass: '',
     description:
-      'Rugged enclosed bodies engineered for dusty cement and fertilizer packing floors, supporting both single-line and multi-line bag coding configurations.',
+      'Precision-machined 7-nozzle stainless steel orifice plate with shielded industrial connectors and rugged housing built for high-speed cement, fertilizer, and HDPE/PP woven bags.',
   },
   {
-    id: 'head-top',
-    title: 'Sealed Stainless Steel Print Head Body',
-    category: 'Print Head',
-    meta: 'Industrial Connector & Housing',
-    image: ASSETS.printHeadTop,
-    alt: 'Top view of RisingJet stainless steel print head housing showing branded enclosure',
+    id: 'ink-solvent-studio',
+    title: 'Black Ink & Solvent Wash (5 Litres)',
+    category: 'Consumables',
+    meta: 'RJA202611BINK & RJA202611SOL · Fast-Dry Formula',
+    image: ASSETS.inkSolventStudio,
+    alt: 'RisingJet 5 Litre Black Ink and 5 Litre Solvent Wash Solution cans',
     rotationClass: '',
     description:
-      'Compact industrial form factor with threaded fluid/signal connector built for straightforward conveyor bracket mounting and rapid maintenance swaps.',
+      'High-contrast, fast-drying black ink paired with dedicated flush and wash solvent for clean print-head maintenance, strong substrate adhesion, and open-platform flexibility.',
   },
   {
-    id: 'black-ink',
-    title: 'RisingJet Black Ink — 5 Litres',
-    category: 'Consumable',
-    meta: 'Batch RJA202611BINK · Open Compatible',
-    image: ASSETS.blackInk,
-    alt: 'RisingJet 5 Litre Black Ink jerrycan for industrial DOD bag printing',
+    id: 'spare-parts-studio',
+    title: 'Complete Components & Spare Parts',
+    category: 'Local Spares',
+    meta: '12-Item DOD Parts Catalog · Indian Support',
+    image: ASSETS.sparePartsStudio,
+    alt: 'RisingJet Industrial DOD Printing System Components and Consumables catalog displaying 12 spares',
     rotationClass: '',
     description:
-      'High-contrast, fast-drying industrial black ink formulated for strong adhesion across HDPE/PP woven bags and kraft paper in high-speed packing plants.',
-  },
-  {
-    id: 'solvent-wash',
-    title: 'RisingJet Solvent Wash Solution — 5 Litres',
-    category: 'Consumable',
-    meta: 'Batch RJA202611SOL · Cleaning & Flush',
-    image: ASSETS.solventWash,
-    alt: 'RisingJet 5 Litre Solvent Wash Solution container for print-head maintenance',
-    rotationClass: '',
-    description:
-      'Dedicated print-head wash and flush solvent for clean startup/shutdown maintenance, nozzle longevity, and reliable shift-after-shift coding performance.',
+      'Print heads, open print head, controller, 25-pin data cable, solenoid, plunger, magnet/articulation, ink & solvent, nozzle plate O-ring, ink tank O-ring, slug rubber, and SS tube.',
   },
 ];
 
@@ -441,8 +447,8 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Barcodes, QR codes & logos',
       'Variable production information',
     ],
-    image: ASSETS.controllerTop,
-    imageAlt: 'RisingJet RJA/DOD/PRO controller top panel',
+    image: ASSETS.controllerStudio,
+    imageAlt: 'RisingJet RJA/DOD/PRO stainless steel controller studio sheet',
   },
   {
     number: '02',
@@ -494,7 +500,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Configurable belt trip/stop interlock',
     ],
     process: ['Detection', 'Printing', 'Verification', 'Alarm', 'Belt Trip'],
-    image: ASSETS.controllerSide,
+    image: ASSETS.controllerStudio,
     imageAlt: 'RisingJet RJA/DOD/PRO stainless steel controller enclosure',
   },
   {
@@ -543,8 +549,8 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Faster product changeovers',
       'User access control & consistency',
     ],
-    image: ASSETS.controllerFront,
-    imageAlt: 'Ethernet interface on RisingJet industrial controller rear panel',
+    image: ASSETS.controllerStudio,
+    imageAlt: 'Ethernet and dual-head interfaces on RisingJet RJA/DOD/PRO controller',
   },
   {
     number: '08',
@@ -610,8 +616,8 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Add-on AI camera upgrades',
       'Custom mounting brackets',
     ],
-    image: ASSETS.printHeadSide,
-    imageAlt: 'RisingJet retrofit print head assemblies',
+    image: ASSETS.printHeadStudio,
+    imageAlt: 'RisingJet 7-dot stainless steel DOD print head assembly',
   },
   {
     number: '12',
@@ -627,8 +633,8 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Application-specific components',
       'Long-term equipment support',
     ],
-    image: ASSETS.blackInk,
-    imageAlt: 'RisingJet 5L DOD Black Ink manufactured in India',
+    image: ASSETS.sparePartsStudio,
+    imageAlt: 'RisingJet Industrial DOD spare parts and consumables catalog',
   },
   {
     number: '13',
@@ -642,8 +648,8 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Choose local sourcing & availability',
       'Subject to print-head compatibility',
     ],
-    image: ASSETS.solventWash,
-    imageAlt: 'RisingJet 5L Solvent Wash Solution',
+    image: ASSETS.inkSolventStudio,
+    imageAlt: 'RisingJet 5L Black Ink and 5L Solvent Wash Solution cans',
   },
   {
     number: '14',

@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useState } from 'react';
+import { CentralizedMrpSection } from '../components/CentralizedMrpSection';
 import { SafeImage, VideoCard } from '../components/SafeMedia';
 import {
   AI_MONITORED_ITEMS,
@@ -16,7 +17,7 @@ import {
 } from '../data/siteData';
 
 interface HomePageProps {
-  onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onNavigate: (page: PageRoute, sectionId?: string, challenge?: string) => void;
   onSelectVideo: (asset: MediaAsset) => void;
 }
 
@@ -32,6 +33,12 @@ const AI_DEMOS = [
     label: 'Attached Bag Counting',
     caption: 'Camera 01 · Separates and counts touching or overlapping bags moving rapidly onto truck loading conveyors.',
     src: ASSETS.videoAiCounterAttached,
+  },
+  {
+    id: 'ai-counter-dust',
+    label: 'Heavy Dust Counting',
+    caption: 'Camera 694LM1 · Reliably detects and counts every passing cement bag even through dense airborne dust clouds.',
+    src: ASSETS.videoAiCounterDust,
   },
 ];
 
@@ -249,8 +256,8 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               <SafeImage
                 src={activeController.src}
                 alt={activeController.alt}
-                containerClassName="aspect-[16/10] w-full bg-[#E2E8F0]"
-                className="h-full w-full object-cover"
+                containerClassName="aspect-[16/10] w-full bg-white p-3"
+                className="h-full w-full object-contain"
               />
 
               <div className="p-6">
@@ -403,6 +410,9 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
         </div>
       </section>
 
+      {/* 3B. CENTRALIZED MRP & SYSTEM INTEGRATION */}
+      <CentralizedMrpSection onNavigate={onNavigate} />
+
       {/* 4. BUILT IN INDIA & OPEN BY DESIGN */}
       <section className="bg-rj-band-warm border-b border-orange-200/60 py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
@@ -468,10 +478,10 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h3 className="text-2xl font-bold tracking-tight text-[#072247]">
-                  Print Heads &amp; Industrial Consumables
+                  Controller, Print Heads, Consumables &amp; Spare Parts
                 </h3>
                 <p className="mt-1.5 text-sm text-[#475569]">
-                  Real RisingJet hardware engineered for dusty, high-speed bagging environments.
+                  RisingJet studio product catalog engineered for dusty, high-speed bagging environments.
                 </p>
               </div>
               <button
@@ -483,28 +493,28 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               </button>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
               {HARDWARE_SHOWCASE.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
+                  className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white shadow-xs"
                 >
                   <SafeImage
                     src={item.image}
                     alt={item.alt}
-                    containerClassName="aspect-[4/3] w-full bg-[#F1F5F9]"
-                    className="h-full w-full object-cover"
+                    containerClassName="aspect-[16/10] w-full border-b border-[#F1F5F9] bg-white p-3"
+                    className="h-full w-full object-contain"
                     rotationClass={item.rotationClass}
                   />
-                  <div className="flex flex-1 flex-col p-4">
-                    <p className="text-xs font-medium text-[#64748B]">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-xs font-semibold text-[#D81B22]">
                       {item.category}
                     </p>
-                    <h4 className="mt-1 text-sm font-semibold leading-snug text-[#072247]">
+                    <h4 className="mt-1 text-lg font-semibold leading-snug text-[#072247]">
                       {item.title}
                     </h4>
-                    <p className="mt-2 font-mono text-[11px] text-[#64748B]">{item.meta}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-1.5 font-mono text-xs text-[#64748B]">{item.meta}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                       {item.description}
                     </p>
                   </div>
@@ -568,7 +578,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
             {/* Functional Filter Segmented Bar */}
             <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F1F5F9] p-1">
               {[
-                { key: 'all', label: 'All Videos (8)' },
+                { key: 'all', label: 'All Videos (9)' },
                 { key: 'printing', label: 'Bag Printing' },
                 { key: 'ai-vision', label: 'AI Vision' },
                 { key: 'adhesion', label: 'Ink Rub Test' },

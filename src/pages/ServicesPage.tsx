@@ -198,12 +198,19 @@ export function ServicesPage({ onNavigate, onSelectVideo }: ServicesPageProps) {
                     )}
 
                     {!linkedVideo && service.image && (
-                      <div className="border-t border-[#E2E8F0] lg:col-span-4 lg:border-l lg:border-t-0">
+                      <div className="flex items-center border-t border-[#E2E8F0] bg-white lg:col-span-4 lg:border-l lg:border-t-0">
                         <SafeImage
                           src={service.image}
                           alt={service.imageAlt || service.title}
-                          containerClassName="h-full min-h-[220px] w-full bg-[#F1F5F9]"
-                          className="h-full w-full object-cover"
+                          containerClassName="h-full min-h-[220px] w-full bg-white p-3"
+                          className={`h-full w-full ${
+                            service.image.includes('Controller_Images') ||
+                            service.image.includes('Print_Head_Images') ||
+                            service.image.includes('INK___Solvent') ||
+                            service.image.includes('Spare_Parts_and_Consumables')
+                              ? 'object-contain'
+                              : 'rounded-md object-cover'
+                          }`}
                           rotationClass={service.imageRotation}
                         />
                       </div>

@@ -43,10 +43,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             <div className="lg:col-span-5">
               <SafeImage
-                src={ASSETS.controllerSide}
-                alt="RisingJet RJA/DOD/PRO stainless steel controller manufactured in India"
-                containerClassName="h-full min-h-[260px] w-full rounded-lg border border-[#E2E8F0] bg-[#E2E8F0]"
-                className="h-full w-full object-cover"
+                src={ASSETS.controllerStudio}
+                alt="RisingJet RJA/DOD/PRO stainless steel controller studio sheet manufactured in India"
+                containerClassName="flex h-full min-h-[260px] w-full items-center justify-center rounded-lg border border-[#E2E8F0] bg-white p-4"
+                className="h-full w-full object-contain"
               />
             </div>
           </div>

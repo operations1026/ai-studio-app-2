@@ -1,5 +1,5 @@
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { COMPANY_INFO, INDUSTRIES_SERVED, PRODUCTION_CHALLENGES } from '../data/siteData';
 
 interface SavedInquiry {
@@ -30,7 +30,11 @@ function loadSavedInquiries(): SavedInquiry[] {
   }
 }
 
-export function ContactPage() {
+interface ContactPageProps {
+  initialChallenge?: string;
+}
+
+export function ContactPage({ initialChallenge }: ContactPageProps = {}) {
   const [companyName, setCompanyName] = useState('');
   const [contactName, setContactName] = useState('');
   const [phone, setPhone] = useState('');
@@ -40,9 +44,15 @@ export function ContactPage() {
   const [productBagType, setProductBagType] = useState('');
   const [productionLines, setProductionLines] = useState('1');
   const [currentPrinter, setCurrentPrinter] = useState('');
-  const [challenge, setChallenge] = useState(PRODUCTION_CHALLENGES[0]);
+  const [challenge, setChallenge] = useState(initialChallenge || PRODUCTION_CHALLENGES[0]);
   const [details, setDetails] = useState('');
   const [hasMedia, setHasMedia] = useState(false);
+
+  useEffect(() => {
+    if (initialChallenge) {
+      setChallenge(initialChallenge);
+    }
+  }, [initialChallenge]);
 
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState<SavedInquiry | null>(null);

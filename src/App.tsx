@@ -19,6 +19,7 @@ function parseHashRoute(): PageRoute {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(() => parseHashRoute());
   const [activeVideo, setActiveVideo] = useState<MediaAsset | null>(null);
+  const [preselectedChallenge, setPreselectedChallenge] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -28,23 +29,29 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleNavigate = useCallback((page: PageRoute, sectionId?: string) => {
-    setCurrentPage(page);
-    window.history.replaceState(null, '', page === 'home' ? '#home' : `#${page}`);
+  const handleNavigate = useCallback(
+    (page: PageRoute, sectionId?: string, challenge?: string) => {
+      setCurrentPage(page);
+      if (challenge) {
+        setPreselectedChallenge(challenge);
+      }
+      window.history.replaceState(null, '', page === 'home' ? '#home' : `#${page}`);
 
-    if (sectionId) {
-      window.setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 80);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
+      if (sectionId) {
+        window.setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [],
+  );
 
   return (
     <div className="bg-rj-band-sky flex min-h-screen flex-col text-[#0F172A]">
@@ -58,7 +65,9 @@ export default function App() {
         {currentPage === 'services' && (
           <ServicesPage onNavigate={handleNavigate} onSelectVideo={setActiveVideo} />
         )}
-        {currentPage === 'contact' && <ContactPage />}
+        {currentPage === 'contact' && (
+          <ContactPage initialChallenge={preselectedChallenge} />
+        )}
       </main>
 
       <Footer onNavigate={handleNavigate} />
