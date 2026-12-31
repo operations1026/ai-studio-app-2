@@ -1,8 +1,31 @@
-import { Menu, Sparkles, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ASSETS, type PageRoute } from '../data/siteData';
 import { getActiveFestival } from '../utils/festivals';
 import { FestivalBurstOverlay, TopBarCrackers } from './FestivalCrackers';
+
+function StarburstIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className={`h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 1.5L13.9 8.2L20.5 6L15.8 11.1L22.5 12L15.8 12.9L20.5 18L13.9 15.8L12 22.5L10.1 15.8L3.5 18L8.2 12.9L1.5 12L8.2 11.1L3.5 6L10.1 8.2L12 1.5Z"
+        fill="url(#rj-star-grad)"
+      />
+      <defs>
+        <linearGradient id="rj-star-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FEF08A" />
+          <stop offset="0.5" stopColor="#F59E0B" />
+          <stop offset="1" stopColor="#FB7185" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -71,30 +94,36 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
       <div className="bg-rj-cta-vivid relative overflow-hidden text-white">
         {activeFestival && <TopBarCrackers colors={activeFestival.colors} />}
 
-        <div className="relative z-10 mx-auto flex min-h-9 max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-1.5 text-xs sm:px-8 lg:grid lg:grid-cols-3 lg:flex-nowrap">
+        <div
+          className={`relative z-10 mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 text-xs sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:flex-nowrap ${
+            activeFestival ? 'min-h-14 py-2.5' : 'min-h-9 py-1.5'
+          }`}
+        >
           {/* Left: Company Name */}
-          <span className="hidden truncate font-bold tracking-wide text-white sm:inline">
+          <span className="hidden truncate font-bold tracking-wide text-white drop-shadow-sm sm:inline">
             RisingJet Automation Solutions Pvt. Ltd.
           </span>
 
-          {/* Center: Active Festival Greeting with Crackers */}
+          {/* Center: Bold Large Festive Greeting with Shimmer & Crackers */}
           <div className="flex w-full items-center justify-center sm:w-auto lg:justify-center">
             {activeFestival && (
               <button
                 type="button"
                 onClick={() => setBurstTrigger((prev) => prev + 1)}
-                title="Celebrate with crackers"
-                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FDE047]/60 bg-[#04152D]/60 px-3 py-0.5 text-xs font-bold tracking-wide text-[#FEF08A] shadow-sm transition-transform duration-150 hover:scale-105 hover:bg-[#04152D]/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FEF08A]"
+                title="Click for fireworks burst"
+                className="festival-badge-glow group inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-[#FDE047] bg-gradient-to-r from-[#0B1120]/95 via-[#1E1B4B]/95 to-[#4C0519]/95 px-5 py-1.5 transition-transform duration-150 hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FEF08A] sm:gap-3 sm:px-7 sm:py-2"
               >
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
-                <span>{activeFestival.greeting}</span>
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                <StarburstIcon className="festival-star-twinkle" />
+                <span className="festival-text-shimmer font-display text-base font-extrabold tracking-wide drop-shadow sm:text-lg md:text-[21px]">
+                  {activeFestival.greeting}
+                </span>
+                <StarburstIcon className="festival-star-twinkle [animation-delay:1.1s]" />
               </button>
             )}
           </div>
 
           {/* Right: Day, Date & Time */}
-          <div className="ml-auto flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-bold tabular-nums text-white lg:ml-0 lg:justify-end">
+          <div className="ml-auto flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-bold tabular-nums text-white drop-shadow-sm lg:ml-0 lg:justify-end">
             <span>{datePart}</span>
             <span className="text-white/60" aria-hidden="true">|</span>
             <span className="text-[#FEF08A]">{timePart}</span>
