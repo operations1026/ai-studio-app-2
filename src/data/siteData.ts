@@ -126,10 +126,10 @@ export const CONTROLLER_VIEWS = [
     label: 'Ink & Solvent (5L)',
     title: 'Black Ink & Solvent Wash Solution (5 Litres Each)',
     description:
-      'Fast-drying, high-contrast industrial black ink (Batch RJA202611BINK) paired with dedicated solvent wash solution (Batch RJA202611SOL) for clean nozzle maintenance and smudge-free coding.',
+      'Fast-drying, high-contrast industrial black ink (Batch RJA202611BINK) paired with dedicated solvent wash solution (Batch RJA202611SOL) for clean nozzle maintenance and smudge-free coding. Delivers a minimum of 2,00,000 (2 lakh) characters printed per litre (actual yield depends on environment and machine settings).',
     src: ASSETS.inkSolventStudio,
     alt: 'RisingJet 5 Litre Black Ink and 5 Litre Solvent Wash Solution cans side by side',
-    specs: ['5L Black Ink', '5L Solvent Wash', 'Open-Platform Compatible'],
+    specs: ['5L Black Ink', '5L Solvent Wash', 'Min. 2,00,000 Chars / Litre', 'Open-Platform Compatible'],
   },
   {
     id: 'spares',
@@ -295,12 +295,12 @@ export const HARDWARE_SHOWCASE = [
     id: 'ink-solvent-studio',
     title: 'Black Ink & Solvent Wash (5 Litres)',
     category: 'Consumables',
-    meta: 'RJA202611BINK & RJA202611SOL · Fast-Dry Formula',
+    meta: 'RJA202611BINK & RJA202611SOL · Fast-Dry · Min. 2,00,000 Characters / Litre',
     image: ASSETS.inkSolventStudio,
     alt: 'RisingJet 5 Litre Black Ink and 5 Litre Solvent Wash Solution cans',
     rotationClass: '',
     description:
-      'High-contrast, fast-drying black ink paired with dedicated flush and wash solvent for clean print-head maintenance, strong substrate adhesion, and open-platform flexibility.',
+      'High-contrast, fast-drying black ink paired with dedicated flush and wash solvent for clean print-head maintenance, strong substrate adhesion, and open-platform flexibility. Delivers a minimum of 2,00,000 (2 lakh) characters printed per litre (actual output depends on environment and machine settings).',
   },
   {
     id: 'spare-parts-studio',
@@ -611,7 +611,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Indian Spare Parts, Inks & Service Support',
     category: 'automation',
     description:
-      'Local manufacturing and dependable supply of critical spare parts, DOD black ink, solvent wash, CIJ ink, makeup, and cleaner—minimizing downtime caused by overseas supply chains.',
+      'Local manufacturing and dependable supply of critical spare parts, DOD black ink (min. 2,00,000 characters/litre, depending on environment & machine settings), solvent wash, CIJ ink, makeup, and cleaner—minimizing downtime caused by overseas supply chains.',
     highlights: [
       'Reduced import dependency',
       'Faster domestic availability',
@@ -628,8 +628,9 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Open-Platform Printing Solutions',
     category: 'printing',
     description:
-      'Systems engineered around customer freedom. Where technically compatible with the print head and substrate, customers can evaluate and run suitable third-party inks without unnecessary proprietary lock-in.',
+      'Systems engineered around customer freedom. Where technically compatible with the print head and substrate, customers can evaluate and run suitable third-party inks without unnecessary proprietary lock-in. Our industrial black ink prints a minimum of 2,00,000 (2 lakh) characters per litre (actual output depends on environment and machine settings).',
     highlights: [
+      'Min. 2,00,000 characters/litre (env. & settings dependent)',
       'Evaluate ink cost & performance',
       'Verify quality & drying speed',
       'Choose local sourcing & availability',

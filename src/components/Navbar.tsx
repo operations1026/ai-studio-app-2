@@ -95,18 +95,18 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         {activeFestival && <TopBarCrackers colors={activeFestival.colors} />}
 
         <div
-          className={`relative z-10 mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 text-xs sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:flex-nowrap ${
-            activeFestival ? 'min-h-14 py-2.5' : 'min-h-9 py-1.5'
+          className={`relative z-10 mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-6 xl:flex-nowrap xl:gap-x-6 lg:px-8 ${
+            activeFestival ? 'min-h-14 py-2.5' : 'min-h-12 py-2'
           }`}
         >
-          {/* Left: Company Name */}
-          <span className="hidden truncate font-bold tracking-wide text-white drop-shadow-sm sm:inline">
+          {/* Left: Enlarged Colorful Company Name */}
+          <span className="company-brand-colorful font-display max-w-full text-[15px] font-extrabold leading-tight tracking-tight sm:text-lg md:text-[20px] xl:shrink-0 xl:text-[22px]">
             RisingJet Automation Solutions Pvt. Ltd.
           </span>
 
           {/* Center: Bold Large Festive Greeting with Shimmer & Crackers */}
-          <div className="flex w-full items-center justify-center sm:w-auto lg:justify-center">
-            {activeFestival && (
+          {activeFestival && (
+            <div className="order-3 flex w-full items-center justify-center xl:order-2 xl:w-auto xl:flex-1">
               <button
                 type="button"
                 onClick={() => setBurstTrigger((prev) => prev + 1)}
@@ -119,14 +119,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 </span>
                 <StarburstIcon className="festival-star-twinkle [animation-delay:1.1s]" />
               </button>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* Right: Day, Date & Time */}
-          <div className="ml-auto flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-bold tabular-nums text-white drop-shadow-sm lg:ml-0 lg:justify-end">
+          {/* Right: Enlarged Bold White Day, Date & Time */}
+          <div className="order-2 ml-auto flex max-w-full flex-wrap items-center justify-end gap-x-2 gap-y-0.5 whitespace-nowrap font-display text-sm font-extrabold leading-tight tracking-tight text-white tabular-nums drop-shadow-sm sm:text-base md:text-[17px] xl:order-3 xl:ml-0 xl:shrink-0 xl:flex-nowrap xl:text-[18px] 2xl:text-[20px]">
             <span>{datePart}</span>
-            <span className="text-white/60" aria-hidden="true">|</span>
-            <span className="text-[#FEF08A]">{timePart}</span>
+            <span className="text-white/75" aria-hidden="true">|</span>
+            <span>{timePart}</span>
           </div>
         </div>
       </div>

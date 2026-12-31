@@ -145,16 +145,36 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+.company-brand-colorful {
+  background: linear-gradient(
+    90deg,
+    #FEF08A 0%,
+    #7DD3FC 26%,
+    #FFFFFF 48%,
+    #FDBA74 72%,
+    #FDA4AF 88%,
+    #FEF08A 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.38));
+  animation: rj-festival-shimmer 6s linear infinite;
+}
+
 .festival-star-twinkle {
   animation: rj-star-twinkle 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .festival-text-shimmer,
+  .company-brand-colorful,
   .festival-star-twinkle {
     animation: none;
   }
-  .festival-text-shimmer {
+  .festival-text-shimmer,
+  .company-brand-colorful {
     color: #FEF08A;
     background: none;
   }

@@ -750,7 +750,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="bg-rj-cta-vivid flex flex-col items-start justify-between gap-8 rounded-lg px-7 py-12 text-white shadow-md sm:px-12 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-slate-300">
+              <p className="company-brand-colorful font-display inline-block text-base font-extrabold tracking-tight sm:text-lg md:text-xl">
                 RisingJet Automation Solutions Pvt. Ltd.
               </p>
               <h2 className="mt-2 text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold tracking-tight text-white">
