@@ -1,6 +1,8 @@
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
+import { WhatsAppIcon } from '../components/FloatingContact';
 import { COMPANY_INFO, INDUSTRIES_SERVED, PRODUCTION_CHALLENGES } from '../data/siteData';
+import { trackCallClick, trackGenerateLead, trackWhatsAppClick } from '../utils/analytics';
 
 interface SavedInquiry {
   reference: string;
@@ -113,6 +115,13 @@ export function ContactPage({ initialChallenge }: ContactPageProps = {}) {
       // Ignore storage quota issues
     }
     setSubmitted(entry);
+    trackGenerateLead({
+      reference: entry.reference,
+      industry: entry.industry,
+      challenge: entry.challenge,
+      production_lines: entry.productionLines,
+      location: 'contact_form',
+    });
   };
 
   const buildMailtoHref = (inquiry: SavedInquiry) => {
@@ -139,6 +148,23 @@ export function ContactPage({ initialChallenge }: ContactPageProps = {}) {
       ].join('\n'),
     );
     return `mailto:${COMPANY_INFO.emails.sales}?subject=${subject}&body=${body}`;
+  };
+
+  const buildWhatsAppHref = (inquiry: SavedInquiry) => {
+    const digits = COMPANY_INFO.phones[0].href.replace(/\D/g, '');
+    const text = encodeURIComponent(
+      [
+        `Hello RisingJet, I have submitted a consultation request [${inquiry.reference}].`,
+        `Company: ${inquiry.companyName}`,
+        `Name: ${inquiry.contactName} (${inquiry.phone})`,
+        `Industry: ${inquiry.industry}`,
+        `Requirement: ${inquiry.challenge}`,
+        inquiry.details ? `Details: ${inquiry.details}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    );
+    return `https://wa.me/${digits}?text=${text}`;
   };
 
   const resetForm = () => {
@@ -180,13 +206,38 @@ export function ContactPage({ initialChallenge }: ContactPageProps = {}) {
                   <h2 className="text-base font-semibold text-[#072247]">{dept.department}</h2>
                   <p className="mt-2 text-xs leading-relaxed text-[#475569]">{dept.scope}</p>
                 </div>
-                <a
-                  href={dept.href}
-                  className="mt-5 inline-flex items-center gap-2 font-mono text-base font-semibold tabular-nums text-[#D81B22] transition-colors hover:text-[#072247]"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>{dept.number}</span>
-                </a>
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <a
+                    href={dept.href}
+                    onClick={() =>
+                      trackCallClick({
+                        phone_number: dept.number,
+                        department: dept.department,
+                        location: 'contact_card',
+                      })
+                    }
+                    className="inline-flex items-center gap-2 font-mono text-base font-semibold tabular-nums text-[#D81B22] transition-colors hover:text-[#072247]"
+                  >
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <span>{dept.number}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${dept.href.replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        phone_number: dept.number,
+                        department: dept.department,
+                        location: 'contact_card',
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#16A34A] px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#15803D]"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             ))}
           </div>
@@ -338,6 +389,23 @@ export function ContactPage({ initialChallenge }: ContactPageProps = {}) {
                       >
                         <Mail className="h-4 w-4" aria-hidden="true" />
                         <span>Send via Email Client</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppHref(submitted)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackWhatsAppClick({
+                            phone_number: COMPANY_INFO.phones[0].number,
+                            department: COMPANY_INFO.phones[0].department,
+                            reference: submitted.reference,
+                            location: 'contact_confirmation',
+                          })
+                        }
+                        className="inline-flex items-center gap-2 rounded-md bg-[#16A34A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        <span>Send via WhatsApp</span>
                       </a>
                       <button
                         type="button"

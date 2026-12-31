@@ -1,5 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { ASSETS, COMPANY_INFO, type PageRoute } from '../data/siteData';
+import { trackCallClick, trackWhatsAppClick } from '../utils/analytics';
+import { WhatsAppIcon } from './FloatingContact';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
@@ -99,6 +101,13 @@ export function Footer({ onNavigate }: FooterProps) {
                     <div className="text-xs text-slate-400">{item.department}</div>
                     <a
                       href={item.href}
+                      onClick={() =>
+                        trackCallClick({
+                          phone_number: item.number,
+                          department: item.department,
+                          location: 'footer',
+                        })
+                      }
                       className="font-mono text-sm tabular-nums text-white transition-colors hover:text-slate-200"
                     >
                       {item.number}
@@ -106,6 +115,27 @@ export function Footer({ onNavigate }: FooterProps) {
                   </div>
                 </li>
               ))}
+              <li className="flex items-start gap-2.5">
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
+                <div>
+                  <div className="text-xs text-slate-400">WhatsApp (Sales &amp; Enquiries)</div>
+                  <a
+                    href={`https://wa.me/${COMPANY_INFO.phones[0].href.replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        phone_number: COMPANY_INFO.phones[0].number,
+                        department: COMPANY_INFO.phones[0].department,
+                        location: 'footer',
+                      })
+                    }
+                    className="font-mono text-sm tabular-nums text-[#86EFAC] transition-colors hover:text-white"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </li>
               <li className="flex items-start gap-2.5 pt-1">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D81B22]" aria-hidden="true" />
                 <div className="space-y-1 text-xs">

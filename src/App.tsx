@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { FloatingContact } from './components/FloatingContact';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { VideoLightbox } from './components/SafeMedia';
@@ -71,6 +72,8 @@ export default function App() {
       </main>
 
       <Footer onNavigate={handleNavigate} />
+
+      <FloatingContact />
 
       <VideoLightbox asset={activeVideo} onClose={() => setActiveVideo(null)} />
     </div>
