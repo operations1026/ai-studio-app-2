@@ -1,5 +1,6 @@
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { PRODUCTS, type ProductSlug } from '../data/productsData';
 import { ASSETS, type PageRoute } from '../data/siteData';
 import { getActiveFestival } from '../utils/festivals';
 import { FestivalBurstOverlay, TopBarCrackers } from './FestivalCrackers';
@@ -29,12 +30,17 @@ function StarburstIcon({ className = '' }: { className?: string }) {
 
 interface NavbarProps {
   currentPage: PageRoute;
+  activeProductSlug?: ProductSlug | null;
   onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onSelectProduct: (slug: ProductSlug) => void;
 }
 
-const NAV_LINKS: Array<{ label: string; page: PageRoute; sectionId?: string }> = [
+const NAV_LINKS_BEFORE: Array<{ label: string; page: PageRoute; sectionId?: string }> = [
   { label: 'Home', page: 'home' },
   { label: 'About', page: 'about' },
+];
+
+const NAV_LINKS_AFTER: Array<{ label: string; page: PageRoute; sectionId?: string }> = [
   { label: 'Services', page: 'services' },
   { label: 'Field Proof', page: 'home', sectionId: 'field-proof' },
   { label: 'Contact', page: 'contact' },
@@ -56,8 +62,15 @@ function formatDateTime(date: Date) {
   return { datePart, timePart };
 }
 
-export function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export function Navbar({
+  currentPage,
+  activeProductSlug,
+  onNavigate,
+  onSelectProduct,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const [burstTrigger, setBurstTrigger] = useState(0);
 
@@ -81,7 +94,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   const handleLinkClick = (page: PageRoute, sectionId?: string) => {
     setMobileOpen(false);
+    setProductsOpen(false);
+    setMobileProductsOpen(false);
     onNavigate(page, sectionId);
+  };
+
+  const handleProductClick = (slug: ProductSlug) => {
+    setMobileOpen(false);
+    setProductsOpen(false);
+    setMobileProductsOpen(false);
+    onSelectProduct(slug);
   };
 
   return (
@@ -146,19 +168,100 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           />
         </button>
 
-        {/* Zone 2: Bold, color-highlighted navigation links */}
+        {/* Zone 2: Bold, color-highlighted navigation links with Products dropdown */}
         <nav
-          className="hidden items-center gap-2 rounded-lg border border-[#BFDBFE] bg-white/90 p-1.5 shadow-xs md:flex"
+          className="hidden items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-white/90 p-1.5 shadow-xs md:flex lg:gap-2"
           aria-label="Primary Navigation"
         >
-          {NAV_LINKS.map((link) => {
-            const isActive = !link.sectionId && currentPage === link.page;
+          {NAV_LINKS_BEFORE.map((link) => {
+            const isActive = !activeProductSlug && !link.sectionId && currentPage === link.page;
             return (
               <button
                 key={link.label}
                 type="button"
                 onClick={() => handleLinkClick(link.page, link.sectionId)}
-                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 py-2 text-[15px] font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-1 ${
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-1 lg:px-3.5 lg:text-[15px] ${
+                  isActive
+                    ? 'bg-[#072247] text-white shadow-sm ring-1 ring-[#072247]'
+                    : 'text-[#072247] hover:bg-[#DBEAFE] hover:text-[#072247]'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-3 bottom-1 h-[2.5px] rounded-full bg-[#F87171]"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+
+          {/* Products Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setProductsOpen(true)}
+            onMouseLeave={() => setProductsOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setProductsOpen((prev) => !prev)}
+              aria-expanded={productsOpen}
+              className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-1 lg:px-3.5 lg:text-[15px] ${
+                activeProductSlug
+                  ? 'bg-[#072247] text-white shadow-sm ring-1 ring-[#072247]'
+                  : 'text-[#072247] hover:bg-[#DBEAFE] hover:text-[#072247]'
+              }`}
+            >
+              <span>Products</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-150 ${productsOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+              {activeProductSlug && (
+                <span
+                  className="absolute inset-x-3 bottom-1 h-[2.5px] rounded-full bg-[#F87171]"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            {productsOpen && (
+              <div className="absolute left-0 top-full z-50 w-72 pt-2">
+                <div className="overflow-hidden rounded-lg border border-[#BFDBFE] bg-white p-1.5 shadow-xl">
+                  {PRODUCTS.map((prod) => {
+                    const isCurrent = activeProductSlug === prod.slug;
+                    return (
+                      <button
+                        key={prod.slug}
+                        type="button"
+                        onClick={() => handleProductClick(prod.slug)}
+                        className={`flex w-full cursor-pointer flex-col rounded-md px-3 py-2.5 text-left transition-colors ${
+                          isCurrent
+                            ? 'bg-[#EFF6FF] text-[#072247]'
+                            : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+                        }`}
+                      >
+                        <span className="text-sm font-bold text-[#072247]">{prod.navLabel}</span>
+                        <span className="text-[11px] font-medium text-[#64748B]">
+                          {prod.category}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {NAV_LINKS_AFTER.map((link) => {
+            const isActive = !activeProductSlug && !link.sectionId && currentPage === link.page;
+            return (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => handleLinkClick(link.page, link.sectionId)}
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 py-2 text-[14px] font-bold tracking-tight transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-1 lg:px-3.5 lg:text-[15px] ${
                   isActive
                     ? 'bg-[#072247] text-white shadow-sm ring-1 ring-[#072247]'
                     : 'text-[#072247] hover:bg-[#DBEAFE] hover:text-[#072247]'
@@ -202,8 +305,64 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
       {mobileOpen && (
         <div className="border-b-2 border-[#072247]/15 bg-gradient-to-b from-white to-[#EFF6FF] px-5 pb-6 pt-3 shadow-lg md:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((link) => {
-              const isActive = !link.sectionId && currentPage === link.page;
+            {NAV_LINKS_BEFORE.map((link) => {
+              const isActive = !activeProductSlug && !link.sectionId && currentPage === link.page;
+              return (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={() => handleLinkClick(link.page, link.sectionId)}
+                  className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-md px-4 text-left text-base font-bold transition-colors ${
+                    isActive
+                      ? 'bg-[#072247] text-white shadow-sm'
+                      : 'text-[#072247] hover:bg-[#DBEAFE]'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && <span className="h-2 w-2 rounded-full bg-[#F87171]" aria-hidden="true" />}
+                </button>
+              );
+            })}
+
+            {/* Mobile Products Accordion */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileProductsOpen((prev) => !prev)}
+                className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-md px-4 text-left text-base font-bold transition-colors ${
+                  activeProductSlug
+                    ? 'bg-[#072247] text-white shadow-sm'
+                    : 'text-[#072247] hover:bg-[#DBEAFE]'
+                }`}
+              >
+                <span>Products</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${mobileProductsOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileProductsOpen && (
+                <div className="mt-1 ml-3 flex flex-col gap-1 border-l-2 border-[#BFDBFE] pl-3">
+                  {PRODUCTS.map((prod) => (
+                    <button
+                      key={prod.slug}
+                      type="button"
+                      onClick={() => handleProductClick(prod.slug)}
+                      className={`cursor-pointer rounded-md px-3 py-2 text-left text-sm font-semibold ${
+                        activeProductSlug === prod.slug
+                          ? 'bg-[#DBEAFE] text-[#072247]'
+                          : 'text-[#334155] hover:bg-[#EFF6FF]'
+                      }`}
+                    >
+                      {prod.navLabel}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {NAV_LINKS_AFTER.map((link) => {
+              const isActive = !activeProductSlug && !link.sectionId && currentPage === link.page;
               return (
                 <button
                   key={link.label}

@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useState } from 'react';
 import { SafeImage } from '../components/SafeMedia';
+import { PRODUCTS, type ProductSlug } from '../data/productsData';
 import {
   INDUSTRIES_SERVED,
   SERVICES_LIST,
@@ -12,6 +13,7 @@ import {
 interface ServicesPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
   onSelectVideo: (asset: MediaAsset) => void;
+  onSelectProduct: (slug: ProductSlug) => void;
 }
 
 const TECHNOLOGY_PROMISES = [
@@ -37,7 +39,11 @@ const TECHNOLOGY_PROMISES = [
   },
 ];
 
-export function ServicesPage({ onNavigate, onSelectVideo }: ServicesPageProps) {
+export function ServicesPage({
+  onNavigate,
+  onSelectVideo,
+  onSelectProduct,
+}: ServicesPageProps) {
   const [filter, setFilter] = useState<'all' | 'printing' | 'vision' | 'automation'>('all');
 
   const filteredServices =
@@ -77,6 +83,28 @@ export function ServicesPage({ onNavigate, onSelectVideo }: ServicesPageProps) {
                 {tab.label}
               </button>
             ))}
+          </div>
+
+          {/* Flagship Dedicated Product Pages */}
+          <div className="mt-8 rounded-xl border border-blue-200 bg-white/90 p-5 shadow-xs">
+            <p className="text-xs font-extrabold uppercase tracking-wide text-[#D81B22]">
+              Dedicated Product Pages
+            </p>
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {PRODUCTS.map((prod) => (
+                <button
+                  key={prod.slug}
+                  type="button"
+                  onClick={() => onSelectProduct(prod.slug)}
+                  className="group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-left transition-all hover:border-[#072247] hover:bg-[#EFF6FF]"
+                >
+                  <span className="text-xs font-bold leading-snug text-[#072247] group-hover:text-[#D81B22]">
+                    {prod.shortTitle}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] group-hover:text-[#D81B22]" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

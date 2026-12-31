@@ -1,10 +1,18 @@
 import { ArrowRight, Check, Play } from 'lucide-react';
 import { useState } from 'react';
 import { CentralizedMrpSection } from '../components/CentralizedMrpSection';
+import { WhatsAppIcon } from '../components/FloatingContact';
+import { PlantGallerySection } from '../components/PlantGallerySection';
 import { SafeImage, VideoCard } from '../components/SafeMedia';
+import {
+  ClientIndustriesSection,
+  TrustStatsBar,
+} from '../components/TrustAndIndustriesSection';
+import { PRODUCTS, type ProductSlug } from '../data/productsData';
 import {
   AI_MONITORED_ITEMS,
   ASSETS,
+  COMPANY_INFO,
   CONTROLLER_INTEGRATIONS,
   CONTROLLER_VIEWS,
   HARDWARE_SHOWCASE,
@@ -15,10 +23,12 @@ import {
   type MediaAsset,
   type PageRoute,
 } from '../data/siteData';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, sectionId?: string, challenge?: string) => void;
   onSelectVideo: (asset: MediaAsset) => void;
+  onSelectProduct: (slug: ProductSlug) => void;
 }
 
 const AI_DEMOS = [
@@ -62,13 +72,17 @@ const ENGINEERING_PROCESS = [
   'Support',
 ];
 
-export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
+export function HomePage({ onNavigate, onSelectVideo, onSelectProduct }: HomePageProps) {
   const [activeControllerIdx, setActiveControllerIdx] = useState(0);
   const [activeAiDemoIdx, setActiveAiDemoIdx] = useState(0);
   const [videoFilter, setVideoFilter] = useState<'all' | 'printing' | 'ai-vision' | 'adhesion'>('all');
 
   const activeController = CONTROLLER_VIEWS[activeControllerIdx];
   const activeAiDemo = AI_DEMOS[activeAiDemoIdx];
+  const primaryPhone = COMPANY_INFO.phones[0];
+  const heroWaHref = `https://wa.me/${primaryPhone.href.replace(/\D/g, '')}?text=${encodeURIComponent(
+    'Hello RisingJet Automation Solutions, please share quotation and details for your industrial bag printing and AI bag counting machines.',
+  )}`;
 
   const filteredVideos =
     videoFilter === 'all'
@@ -79,54 +93,80 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
 
   return (
     <div className="bg-rj-hero-vivid text-[#0F172A]">
-      {/* 1. HERO SECTION */}
+      {/* 1. CLEANER BUYER-FOCUSED HERO SECTION */}
       <section className="bg-rj-hero-vivid border-b border-blue-200/60">
-        <div className="mx-auto max-w-[1280px] px-5 pb-14 pt-12 sm:px-8 lg:pb-16 lg:pt-16">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Copy Column */}
+        <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-10 sm:px-8 lg:pb-14 lg:pt-14">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy Column — clear & procurement friendly */}
             <div className="flex flex-col justify-center lg:col-span-6">
-              <p className="text-xs font-semibold tracking-wide text-[#D81B22]">
-                Made in India · RisingJet Automation Solutions
+              <p className="text-xs font-bold uppercase tracking-wide text-[#D81B22]">
+                Made in India · Cement, Fertilizer &amp; Chemical Plants
               </p>
 
-              <h1 className="mt-4 text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-[#072247]">
-                Industrial Bag Printing Machines &amp; AI Bag Counting Systems
+              <h1 className="mt-3 text-[clamp(2.1rem,3.8vw,3.3rem)] font-bold leading-[1.08] tracking-tight text-[#072247]">
+                Industrial Bag Printing &amp; AI Counting Machines
               </h1>
 
-              <p className="mt-4 text-lg font-medium text-[#334155]">
-                Intelligent Coding. Smart Counting. Automated Compliance.
+              <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#334155]">
+                Stop unprinted bags and cut ink lock-in. Reliable MRP &amp; batch printers, accurate AI bag counters, and open-platform inks engineered and serviced in India.
               </p>
 
-              <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-[#475569]">
-                We develop and manufacture intelligent MRP and batch printing systems (DOD, CIJ, TIJ, TTO &amp; Laser), AI vision-based bag counting, centralized MRP management, and print verification controllers built for cement, fertilizer, chemical, and HDPE/PP woven packaging lines.
-              </p>
+              {/* Prominent WhatsApp & Get Quote CTAs */}
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <a
+                  href={heroWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      phone_number: primaryPhone.number,
+                      department: primaryPhone.department,
+                      location: 'hero_cta',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-md bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#15803D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
+                >
+                  <WhatsAppIcon className="h-4.5 w-4.5" />
+                  <span>WhatsApp Us</span>
+                </a>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact', 'consultation-form')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#072247] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#10325E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#072247] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#10325E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#072247] focus-visible:ring-offset-2"
                 >
-                  <span>Request Technical Consultation</span>
+                  <span>Get Quote / Plant Consultation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+              </div>
 
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#072247]">
                 <button
                   type="button"
                   onClick={() => {
                     const el = document.getElementById('field-proof');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex cursor-pointer items-center gap-2 px-2 py-3 text-sm font-semibold text-[#072247] underline-offset-4 transition-colors hover:text-[#D81B22] hover:underline"
+                  className="cursor-pointer underline-offset-4 hover:text-[#D81B22] hover:underline"
                 >
-                  <span>Watch Live Plant Trials</span>
+                  Watch Live Plant Trials ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('centralized-mrp');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="cursor-pointer underline-offset-4 hover:text-[#D81B22] hover:underline"
+                >
+                  Open Live MRP Simulator ↓
                 </button>
               </div>
             </div>
 
-            {/* Right Dominant Video Carrier */}
-            <div className="flex flex-col lg:col-span-6">
-              <div className="relative flex min-h-[280px] flex-1 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#04152D]">
+            {/* Right Dominant Media: Live Trial Video + Real Machine Image Slot */}
+            <div className="grid grid-cols-1 gap-4 lg:col-span-6">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#04152D] shadow-md">
                 <video
                   src={ASSETS.videoPaperBags1}
                   autoPlay
@@ -139,55 +179,99 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
                   className="absolute inset-0 bg-gradient-to-t from-[#04152D]/85 via-transparent to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
                   <div>
-                    <p className="text-xs font-medium text-slate-300">Live Conveyor Trial · Shree Cement (Magna Solid Concrete)</p>
-                    <p className="mt-1 text-base font-semibold text-white">
+                    <p className="text-[11px] font-semibold text-[#FDE047]">
+                      Live Plant Trial · Shree Cement (Magna Solid Concrete)
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-white sm:text-base">
                       Print. Verify. Count. Protect.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onSelectVideo(heroVideoAsset)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-[#072247] transition-colors hover:bg-slate-100"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-bold text-[#072247] transition-colors hover:bg-slate-100"
                   >
                     <Play className="h-3.5 w-3.5 fill-[#072247]" aria-hidden="true" />
-                    <span>Expand Video</span>
+                    <span>Expand</span>
                   </button>
+                </div>
+              </div>
+
+              {/* Real Machine Image Slot paired cleanly below video */}
+              <div className="flex flex-col items-stretch gap-3 rounded-xl border border-[#CBD5E1] bg-white p-3 shadow-sm sm:flex-row sm:items-center">
+                <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0] bg-white p-1 sm:w-44">
+                  <img
+                    src={ASSETS.controllerStudio}
+                    alt="RisingJet RJA/DOD/PRO stainless steel industrial bag printing controller"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between gap-2 px-1">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#D81B22]">
+                      Featured Machine · RJA/DOD/PRO
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#072247]">
+                      Dual-Head Stainless Steel MRP Controller &amp; Interlock
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProduct('mrp-belt-interlock-controller')}
+                      className="cursor-pointer text-xs font-bold text-[#072247] underline-offset-2 hover:text-[#D81B22] hover:underline"
+                    >
+                      View Machine Specs →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById('plant-gallery');
+                        el?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="cursor-pointer text-xs font-semibold text-[#475569] hover:text-[#072247]"
+                    >
+                      See All Photos
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Full-width value strip below hero */}
-          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E8F0] pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="font-mono text-xs font-medium text-[#D81B22]">01</p>
-              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Indian Manufacturing</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Controllers, electronics, assemblies, and critical spares engineered in India.
+          {/* Compact Trust & Stats Bar */}
+          <TrustStatsBar />
+
+          {/* Direct Links to 5 Dedicated SEO Product Pages */}
+          <div className="mt-8 rounded-xl border border-blue-200/90 bg-white/85 p-4 shadow-xs sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-[#072247]">
+                Explore Flagship Products
               </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="cursor-pointer text-xs font-bold text-[#D81B22] hover:underline"
+              >
+                All 14 Services →
+              </button>
             </div>
-            <div>
-              <p className="font-mono text-xs font-medium text-[#D81B22]">02</p>
-              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Integrated Protection</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Detection, printing, verification, alarm, and belt-trip interlock in one controller.
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xs font-medium text-[#D81B22]">03</p>
-              <h2 className="mt-1 text-sm font-semibold text-[#072247]">AI Vision Verification</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Counts every bag and flags missing prints on high-speed conveyors &amp; truck loaders.
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xs font-medium text-[#D81B22]">04</p>
-              <h2 className="mt-1 text-sm font-semibold text-[#072247]">Open-Platform Inks</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Freedom to run technically compatible third-party DOD/CIJ inks without lock-in.
-              </p>
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {PRODUCTS.map((prod) => (
+                <button
+                  key={prod.slug}
+                  type="button"
+                  onClick={() => onSelectProduct(prod.slug)}
+                  className="group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-left transition-all hover:border-[#072247] hover:bg-[#EFF6FF]"
+                >
+                  <span className="text-xs font-bold leading-snug text-[#072247] group-hover:text-[#D81B22]">
+                    {prod.shortTitle}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] group-hover:text-[#D81B22]" aria-hidden="true" />
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -594,6 +678,9 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
         </div>
       </section>
 
+      {/* 5B. PLANT INSTALLATIONS & HARDWARE GALLERY */}
+      <PlantGallerySection onSelectVideo={onSelectVideo} />
+
       {/* 6. LIVE FIELD VIDEOS GALLERY */}
       <section id="field-proof" className="bg-rj-band-indigo scroll-mt-36 border-b-2 border-indigo-300/70 py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
@@ -744,6 +831,9 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* 7B. CLIENT INDUSTRIES & EDITABLE TESTIMONIALS */}
+      <ClientIndustriesSection />
 
       {/* 8. BOTTOM CONVERSION BAND */}
       <section className="bg-rj-band-sky py-20">

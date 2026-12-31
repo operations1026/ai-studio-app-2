@@ -1,19 +1,21 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { PRODUCTS, type ProductSlug } from '../data/productsData';
 import { ASSETS, COMPANY_INFO, type PageRoute } from '../data/siteData';
 import { trackCallClick, trackWhatsAppClick } from '../utils/analytics';
 import { WhatsAppIcon } from './FloatingContact';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onSelectProduct: (slug: ProductSlug) => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onSelectProduct }: FooterProps) {
   return (
     <footer className="bg-rj-footer-vivid border-t border-white/15 text-slate-200">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand summary */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <div className="inline-block rounded-md bg-white px-4 py-2.5">
               <img
                 src={ASSETS.logo}
@@ -27,6 +29,24 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-4 text-xs font-medium tracking-wide text-slate-400">
               Made in India · Open by Design · Intelligent by Technology
             </p>
+          </div>
+
+          {/* Flagship Products */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold text-white">Products</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+              {PRODUCTS.map((prod) => (
+                <li key={prod.slug}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(prod.slug)}
+                    className="cursor-pointer text-left transition-colors hover:text-white"
+                  >
+                    {prod.shortTitle}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Navigation */}
@@ -154,7 +174,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Locations */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-semibold text-white">Locations</h3>
             <ul className="mt-4 space-y-4 text-sm text-slate-300">
               {COMPANY_INFO.addresses.map((addr) => (
