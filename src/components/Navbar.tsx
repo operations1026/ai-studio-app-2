@@ -1,6 +1,8 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ASSETS, type PageRoute } from '../data/siteData';
+import { getActiveFestival } from '../utils/festivals';
+import { FestivalBurstOverlay, TopBarCrackers } from './FestivalCrackers';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -34,6 +36,7 @@ function formatDateTime(date: Date) {
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [burstTrigger, setBurstTrigger] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -43,6 +46,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   }, []);
 
   const { datePart, timePart } = formatDateTime(now);
+  const activeFestival = getActiveFestival(now);
+
+  useEffect(() => {
+    if (!activeFestival) return;
+    const t = window.setTimeout(() => {
+      setBurstTrigger((prev) => prev + 1);
+    }, 450);
+    return () => window.clearTimeout(t);
+  }, [activeFestival?.id]);
 
   const handleLinkClick = (page: PageRoute, sectionId?: string) => {
     setMobileOpen(false);
@@ -51,13 +63,38 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b-2 border-[#072247]/20 bg-gradient-to-r from-white via-[#EFF6FF] to-[#FFF1F2] shadow-md backdrop-blur-sm">
-      {/* Top date & time bar */}
-      <div className="bg-rj-cta-vivid text-white">
-        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-4 px-5 text-xs sm:px-8">
-          <span className="hidden font-bold tracking-wide text-white sm:inline">
+      {activeFestival && (
+        <FestivalBurstOverlay colors={activeFestival.colors} burstTrigger={burstTrigger} />
+      )}
+
+      {/* Top date, time & festival bar */}
+      <div className="bg-rj-cta-vivid relative overflow-hidden text-white">
+        {activeFestival && <TopBarCrackers colors={activeFestival.colors} />}
+
+        <div className="relative z-10 mx-auto flex min-h-9 max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-1.5 text-xs sm:px-8 lg:grid lg:grid-cols-3 lg:flex-nowrap">
+          {/* Left: Company Name */}
+          <span className="hidden truncate font-bold tracking-wide text-white sm:inline">
             RisingJet Automation Solutions Pvt. Ltd.
           </span>
-          <div className="ml-auto flex items-center gap-3 font-mono text-xs font-bold tabular-nums text-white">
+
+          {/* Center: Active Festival Greeting with Crackers */}
+          <div className="flex w-full items-center justify-center sm:w-auto lg:justify-center">
+            {activeFestival && (
+              <button
+                type="button"
+                onClick={() => setBurstTrigger((prev) => prev + 1)}
+                title="Celebrate with crackers"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#FDE047]/60 bg-[#04152D]/60 px-3 py-0.5 text-xs font-bold tracking-wide text-[#FEF08A] shadow-sm transition-transform duration-150 hover:scale-105 hover:bg-[#04152D]/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FEF08A]"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                <span>{activeFestival.greeting}</span>
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          {/* Right: Day, Date & Time */}
+          <div className="ml-auto flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-bold tabular-nums text-white lg:ml-0 lg:justify-end">
             <span>{datePart}</span>
             <span className="text-white/60" aria-hidden="true">|</span>
             <span className="text-[#FEF08A]">{timePart}</span>
